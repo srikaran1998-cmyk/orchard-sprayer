@@ -1,0 +1,18 @@
+partdown 3
+part "Telescope plunger" {
+  material "Chromed steel tube" (density: 7850 kg/m3)
+  color "#d5d9dc"
+  bought
+  designation ""
+
+  // Runs from the ram up to the middle stage collar
+  sketch t on xy(-3701 mm) { b = circle(d: 70 mm) - circle(d: 58 mm) }
+  plunger = extrude(t, 3700 mm)
+  sketch e on xy(-20 mm) { b = circle(d: 70 mm) }
+  shoulder = extrude(e, 19.5 mm)
+  sketch s on xy(-20 mm) { b = circle(d: 36 mm) }
+  spigot = extrude(s, 85 mm)
+  sketch n on xy(40.5 mm) { b = ngon(6, across: 55 mm) }
+  nut = extrude(n, 24 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

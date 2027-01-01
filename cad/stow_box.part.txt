@@ -1,0 +1,14 @@
+partdown 3
+part "Stowage box for the control box" {
+  material "304 stainless"
+  color "#8f969b"
+  made by laser then bend then weld
+
+  // Lidded and dry: the portable control box lives here when it is not in a tractor
+  sketch b on xy(1119 mm) { r = rect(160 mm, 340 mm, center: [-570 mm, -2370 mm], corner: 8 mm) }
+  box = extrude(b, 480 mm)
+  hollow = shell(wall: 1.5 mm)
+  sketch l on xy(1599.5 mm) { r = rect(180 mm, 360 mm, center: [-570 mm, -2370 mm], corner: 10 mm) }
+  lid = extrude(l, 14 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

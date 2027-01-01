@@ -1,0 +1,13 @@
+partdown 3
+part "Tail lamps and reflectors" {
+  material "ABS" (density: 1100 kg/m3)
+  color "#c33d2e"
+  bought
+  mass 2 kg
+  designation "Pair of 12 V tail, brake and turn lamps with red triangles, IP67"
+
+  sketch l on xz(-3630.5 mm) { r = rect(150 mm, 70 mm, center: [860 mm, 1030 mm], corner: 8 mm) }
+  lamp = extrude(l, 45 mm, down: true)
+  other = mirror(lamp, across: yz)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

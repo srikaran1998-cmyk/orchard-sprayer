@@ -1,0 +1,18 @@
+partdown 3
+part "Mast top stage" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#b9bfc4"
+  made by saw then weld then coat
+
+  param length = 4800 mm in 4200..5400 mm "Stage length"
+  param od = 273 mm in 219.1..273 mm "Top tube diameter"
+  param wall = 5 mm in 4..8 mm "Top tube wall"
+  sketch tube_plan on xy { t = circle(d: od) }
+  top_tube = extrude(tube_plan, length)
+  // Rope lugs lie in the gap between the two tubes, clear of the air
+  sketch lug_plan on xy(120 mm) { l = repeat(rect(16 mm, 40 mm), at: [[-45 mm, 130 mm], [45 mm, 130 mm]]) & circle(d: 306 mm) }
+  rope_lugs = extrude(lug_plan, 50 mm)
+  sketch bore_plan on xy(-10 mm) { b = circle(d: od - 2 * wall) }
+  air_bore = cut(bore_plan)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Leg load switch" {
+  material "304 stainless"
+  color "#c9ced2"
+  bought
+  designation "Mechanical load switch pin, 35 mm, contact closes at about 8 kN, IP67, no amplifier and nothing to set up, maker and length to confirm"
+
+  // A switch, not a measuring pin: a broken wire reads as no load, so the mast cannot be raised
+  sketch pin_plan on xz(-80 mm) { p = circle(d: 34.9 mm) }
+  shank = extrude(pin_plan, 158 mm)
+  sketch head_plan on xz(-100 mm) { h = circle(d: 48 mm) }
+  head = extrude(head_plan, 21 mm)
+  sketch plug_plan on xy(-10 mm) { p = circle(d: 18 mm, center: [0, 90 mm]) }
+  plug = extrude(plug_plan, 40 mm, down: true)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

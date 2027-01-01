@@ -1,0 +1,10 @@
+partdown 3
+part "Sheave axle" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#8b9196"
+  made by turn
+
+  sketch p on yz(-74 mm) { c = circle(d: 20 mm) }
+  shank = extrude(p, 148 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

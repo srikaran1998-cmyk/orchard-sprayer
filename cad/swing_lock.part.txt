@@ -1,0 +1,13 @@
+partdown 3
+part "Swing lock pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c33d2e"
+  made by turn then weld then coat
+
+  // Spring holds it up in the chassis ear, and it must be pulled down to swing the arm
+  sketch p_plan on xy(935 mm) { p = circle(d: 28 mm, center: [130 mm, 0]) }
+  pin = extrude(p_plan, 178 mm)
+  sketch h_plan on yz(122 mm) { h = rect(120 mm, 16 mm, center: [0, 930 mm], corner: 7 mm) }
+  handle = extrude(h_plan, 16 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

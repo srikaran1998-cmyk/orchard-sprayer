@@ -1,0 +1,12 @@
+partdown 3
+part "Slewing ring, fixed half" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#7d8489"
+  bought
+  designation "SLSTM SLS-112-20-0544-FC slewing ring, 640.8 OD, 434 bore, 56 high, external gear, load rating to confirm for 60 kNm"
+
+  sketch r on xy(1355.5 mm) { r = circle(d: 535 mm, center: [-200 mm, 3150 mm]) - circle(d: 434 mm, center: [-200 mm, 3150 mm]) }
+  inner_ring = extrude(r, 50 mm)
+  bolts = hole(inner_ring.top, at: ring(center: [-200 mm, 3150 mm], d: 480 mm, count: 20), d: 17.5 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

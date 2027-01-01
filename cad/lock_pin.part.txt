@@ -1,0 +1,13 @@
+partdown 3
+part "Upright lock pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c33d2e"
+  bought
+  designation ""
+
+  // Goes home only when the mast is seated and its lug lines up with the fork
+  sketch p on yz(-48 mm) { c = circle(d: 30 mm) }
+  shank = extrude(p, 170 mm)
+  tip = chamfer(edges(shank.start), 6 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

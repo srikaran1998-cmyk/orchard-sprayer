@@ -1,0 +1,14 @@
+partdown 3
+part "Spreader mats" {
+  material "Oak" (density: 720 kg/m3)
+  color "#b98a52"
+  made by saw then drill
+
+  // Three mats, one under each foot, stood on edge at the back, close to where they are used
+  sketch m on yz(800 mm) { c = rect(600 mm, 900 mm, center: [2090 mm, 1571 mm], corner: 10 mm) - slot(from: [2050 mm, 1900 mm], to: [2130 mm, 1900 mm], width: 32 mm) }
+  mat = extrude(m, 48 mm)
+  stack = repeat(mat, count: 3, by: [48 mm, 0, 0])
+  sketch g on xz(-2090 mm) { c = repeat(rect(2 mm, 940 mm), at: [[848 mm, 1571 mm], [896 mm, 1571 mm]]) }
+  board_lines = cut(g, depth: 14 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

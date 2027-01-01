@@ -1,0 +1,16 @@
+partdown 3
+part "Tank cradle" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by saw then bend then weld then coat
+
+  let box = formula(w, h, t, is: rect(w, h) - rect(w - 2 * t, h - 2 * t))
+  sketch bearer_plan on yz(-985 mm) {
+    b = move(box(80 mm, 40 mm, 4 mm), by: [-1950 mm, 1139.2 mm]) + move(box(80 mm, 40 mm, 4 mm), by: [-1250 mm, 1139.2 mm]) + move(box(80 mm, 40 mm, 4 mm), by: [-350 mm, 1139.2 mm])
+  }
+  bearers = extrude(bearer_plan, 1970 mm)
+  // Tie bar keeps the bearers square
+  sketch tie_plan on xy(1119.2 mm) { t = repeat(rect(50 mm, 1640 mm), at: [[500 mm, -1150 mm], [-500 mm, -1150 mm]]) }
+  tie = extrude(tie_plan, 6 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

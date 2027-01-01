@@ -1,0 +1,11 @@
+partdown 3
+part "Slew stop dog" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#c33d2e"
+  made by saw then machine then coat
+
+  // Slides 12 degrees either way on its rail, so the mast gets a full 180 degrees each way before it stops
+  sketch dog_plan on xy(1242.5 mm) { d = (circle(d: 1450 mm) - circle(d: 1250 mm)) & polygon([[0, 0], [-46 mm, 900 mm], [46 mm, 900 mm]]) }
+  dog = extrude(dog_plan, 110 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

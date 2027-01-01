@@ -1,0 +1,78 @@
+partdown 3
+part "Mast base stage" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#b9bfc4"
+  made by saw then weld then machine then coat
+
+  param length = 4800 mm in 4200..5400 mm "Stage length"
+  param od = 355.6 mm in 323.9..406.4 mm "Base tube diameter"
+  param wall = 5 mm in 4..8 mm "Base tube wall"
+  // The mast tube is also the air duct
+  sketch tube_plan on xy { t = circle(d: od) }
+  base_tube = extrude(tube_plan, length)
+  sketch flange_plan on xy { f = circle(d: 460 mm) }
+  heel_flange = extrude(flange_plan, 25 mm)
+  // Doubler where the lift ram and hinge load the tube
+  sketch doubler_plan on xy(20 mm) { f = circle(d: od + 12 mm) }
+  heel_doubler = extrude(doubler_plan, 480 mm)
+  sketch lug_doubler_plan on xy(880 mm) { f = circle(d: od + 12 mm) }
+  // why: ends well past the lugs, where the bending has dropped enough for the bare tube
+  ram_lug_doubler = extrude(lug_doubler_plan, 2020 mm)
+  // Thicker collar where the guide pads bear
+  sketch collar_plan on xy(4580 mm) { f = circle(d: 376 mm) }
+  pad_doubler = extrude(collar_plan, 220 mm)
+  sketch rim_plan on xy(4760 mm) { f = circle(d: 400 mm) }
+  top_collar = extrude(rim_plan, 60 mm)
+  // Hinge lugs and the heel webs behind them
+  sketch lug_plan on yz(112 mm) { l = circle(d: 110 mm, center: [-260 mm, 0]) + polygon([[-315 mm, 0], [-205 mm, 0], [-60 mm, 25 mm], [-60 mm, 420 mm], [-185 mm, 420 mm], [-315 mm, 90 mm]]) }
+  hinge_lug = extrude(lug_plan, 32 mm)
+  hinge_lugs = mirror(hinge_lug, across: yz)
+  // Ram lug 1500 up the mast sets the lifting lever
+  // why: long tapered lugs spread the lift load, since short ones overstressed the tube at their ends
+  sketch ram_plan on yz(56 mm) { l = circle(d: 90 mm, center: [-260 mm, 1500 mm]) + polygon([[-304 mm, 1490 mm], [-304 mm, 1510 mm], [-222 mm, 1720 mm], [-176 mm, 2050 mm], [-150 mm, 2050 mm], [-150 mm, 1000 mm], [-176 mm, 1000 mm], [-222 mm, 1290 mm]]) }
+  ram_lug = extrude(ram_plan, 20 mm)
+  ram_lugs = mirror(ram_lug, across: yz)
+  // Lug for the upright lock pin
+  sketch lock_plan on yz(-16 mm) { l = polygon([[170 mm, 25 mm], [225 mm, 25 mm], [240 mm, -10 mm], [315 mm, -10 mm], [315 mm, 50 mm], [240 mm, 130 mm], [170 mm, 130 mm]]) }
+  lock_lug = extrude(lock_plan, 32 mm)
+  // Rope anchors for the top stage
+  sketch anchor_plan on xy(4690 mm) { a = rect(130 mm, 150 mm, center: [0, 248 mm], corner: 12 mm) }
+  rope_anchor = extrude(anchor_plan, 40 mm)
+  rope_holes = hole(rope_anchor.top, at: [[-45 mm, 298 mm], [45 mm, 298 mm]], d: 14 mm)
+  // Clamps carry the telescope ram down the left side
+  sketch clamp_plan on xy(1120 mm) { c = rect(140 mm, 110 mm, center: [-230 mm, 0], corner: 10 mm) }
+  clamp_a = extrude(clamp_plan, 40 mm)
+  // Deeper foot under the lowest clamp, which carries the whole thrust of the telescope ram
+  sketch foot_plan on xy(1000 mm) { c = rect(140 mm, 130 mm, center: [-230 mm, 0], corner: 10 mm) }
+  thrust_foot = extrude(foot_plan, 160 mm)
+  clamps = repeat(clamp_a, at: [[0, 0, 1120 mm], [0, 0, 2700 mm], [0, 0, 4450 mm]])
+  // Eyes guide the liquid hose and head cable outside the air stream
+  sketch eye_plan on xy(4700 mm) { e = rect(90 mm, 150 mm, center: [125 mm, 195 mm], corner: 10 mm) }
+  hose_eye = extrude(eye_plan, 16 mm)
+  // Brackets for the covered hose channel, which only the base tube can carry
+  // why: a channel on the two sliding tubes would foul the guide pads and the tube they slide into
+  sketch channel_plan on xy(1400 mm) { e = rect(90 mm, 92 mm, center: [125 mm, 163 mm], corner: 6 mm) }
+  channel_bracket = extrude(channel_plan, 12 mm)
+  brackets = repeat(channel_bracket, at: [[0, 0, 1400 mm], [0, 0, 2800 mm], [0, 0, 4200 mm]])
+  // Arms for the hose reel
+  sketch reel_plan on yz(38 mm) { r = polygon([[150 mm, 780 mm], [150 mm, 1020 mm], [480 mm, 940 mm], [505 mm, 900 mm], [480 mm, 860 mm]]) }
+  reel_arm = extrude(reel_plan, 10 mm, down: true)
+  sketch bore_plan on xy(-10 mm) { b = circle(d: od - 2 * wall) }
+  air_bore = cut(bore_plan)
+  sketch pin_plan on yz { p = circle(d: 50.5 mm, center: [-260 mm, 0]) + circle(d: 40.5 mm, center: [-260 mm, 1500 mm]) + circle(d: 30.5 mm, center: [285 mm, 20 mm]) }
+  pin_bores = cut(pin_plan)
+  sketch ram_bore_plan on xy { p = circle(d: 91 mm, center: [-250 mm, 0]) + circle(d: 28 mm, center: [108 mm, 245 mm]) + circle(d: 28 mm, center: [142 mm, 245 mm]) }
+  ram_bore = cut(ram_bore_plan)
+  sketch axle_plan on yz { p = circle(d: 30.5 mm, center: [470 mm, 900 mm]) }
+  reel_axle_hole = cut(axle_plan)
+  frame hinge = place(origin: [0, -260 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame ram_tip = place(origin: [0, -260 mm, 1500 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame reel = place(origin: [0, 470 mm, 900 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lock = place(origin: [0, 285 mm, 20 mm], z: [1, 0, 0], x: [0, 1, 0])
+  // why: the mast reaches 14.5 m extended. The band marks it on the tube itself. A bolted sign was
+  //      tried here too and fouled the fold, so the wording sits on both placard plates instead.
+  sketch band_plan on xy(1480 mm) { b = circle(d: od + 2 mm) - circle(d: od) }
+  height_band = extrude(band_plan, 150 mm)
+  color height_band "#c33d2e"
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

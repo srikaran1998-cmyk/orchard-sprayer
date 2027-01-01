@@ -1,0 +1,14 @@
+partdown 3
+part "Blower side cover" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  bought
+  designation ""
+
+  // Unbolts so that the 600 mm impeller can come out
+  sketch c on yz(380.3 mm) { c = circle(d: 706 mm, center: [1650 mm, 1560 mm]) - circle(d: 408 mm, center: [1650 mm, 1560 mm]) }
+  cover = extrude(c, 4 mm)
+  sketch b on yz(384 mm) { b = move(spin(move(ngon(6, across: 13 mm), by: [337 mm, 0]), count: 16), by: [1650 mm, 1560 mm]) }
+  bolts = extrude(b, 6 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

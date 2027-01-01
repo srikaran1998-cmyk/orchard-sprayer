@@ -1,0 +1,17 @@
+partdown 3
+part "Tank strap" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by shear then bend then drill then coat
+
+  // Drops into a moulded groove and bolts to the bearer, so the tank cannot walk forward under braking
+  sketch strap_plan on xz(-25 mm) {
+    hoop = rect(1920 mm, 630 mm, center: [0, 1438 mm], corner: [0.5 mm, 0.5 mm, 34 mm, 34 mm]) - rect(1900 mm, 627 mm, center: [0, 1436.5 mm], corner: [0.5 mm, 0.5 mm, 31 mm, 31 mm])
+    feet = rect(46 mm, 6 mm, center: [-965 mm, 1162.4 mm]) + rect(46 mm, 6 mm, center: [965 mm, 1162.4 mm])
+    outline = (hoop & rect(3000 mm, 700 mm, center: [0, 1509.4 mm])) + feet
+  }
+  strap = extrude(strap_plan, 50 mm)
+  sketch bolt_plan on xy(1165 mm) { b = move(ngon(6, across: 19 mm), by: [-965 mm, 0]) + move(ngon(6, across: 19 mm), by: [965 mm, 0]) }
+  bolts = extrude(bolt_plan, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

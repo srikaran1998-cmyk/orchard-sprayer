@@ -1,0 +1,26 @@
+partdown 3
+part "Blower volute" {
+  material "S275 steel sheet" (density: 7850 kg/m3)
+  color "#4a4e52"
+  bought
+  designation "Fine Fab India low pressure centrifugal blower, 6500 m3/h at 1400 Pa at 1620 rpm, about 4.2 kW, bare shaft, fan curve and size to confirm"
+
+  // Spiral grows with the flow, then throws it straight back, with the outlet up above the frame rails
+  sketch outer on yz(80 mm) { o = path([1745.80 mm, 1265.17 mm], spline([[1858.56 mm, 1305.87 mm], [1953.19 mm, 1390.20 mm], [2012.80 mm, 1509.82 mm], [2024.36 mm, 1649.88 mm], [1981.24 mm, 1790.86 mm], [1884.73 mm, 1911.30 mm], [1744.56 mm, 1991.00 mm], [1578.04 mm, 2014.34 mm], [1407.92 mm, 1973.03 mm], [1259.30 mm, 1868.00 mm], [1155.98 mm, 1709.86 mm], [1116.65 mm, 1518.02 mm], [1151.76 mm, 1318.34 mm], [1261.39 mm, 1139.60 mm], [1434.51 mm, 1009.42 mm], [1650.00 mm, 950.00 mm]]), line([2100.00 mm, 950.00 mm]), line([2100.00 mm, 1250.00 mm])) }
+  scroll = extrude(outer, 300 mm)
+  sketch inner on yz(377 mm) { i = path([1744.87 mm, 1268.03 mm], spline([[1856.65 mm, 1308.19 mm], [1950.57 mm, 1391.67 mm], [2009.82 mm, 1510.23 mm], [2021.45 mm, 1649.18 mm], [1978.78 mm, 1789.14 mm], [1883.06 mm, 1908.80 mm], [1743.92 mm, 1988.07 mm], [1578.51 mm, 2011.37 mm], [1409.43 mm, 1970.45 mm], [1261.66 mm, 1866.14 mm], [1158.85 mm, 1708.99 mm], [1119.64 mm, 1518.26 mm], [1154.46 mm, 1319.65 mm], [1263.42 mm, 1141.80 mm], [1435.60 mm, 1012.21 mm], [1650.00 mm, 953.00 mm]]), line([2096.00 mm, 953.00 mm]), line([2096.00 mm, 1247.00 mm])) }
+  hollow = cut(inner, depth: 294 mm)
+  // Opening big enough to take the impeller out
+  sketch eye on yz(400 mm) { e = circle(d: 640 mm, center: [1650 mm, 1560 mm]) }
+  inlet = cut(eye, depth: 40 mm)
+  sketch shaft on yz(100 mm) { e = circle(d: 60 mm, center: [1650 mm, 1560 mm]) }
+  shaft_hole = cut(shaft, depth: 40 mm)
+  // Feet stand on the two blower bearers
+  sketch foot on yz(377 mm) { f = polygon([[960 mm, 1120 mm], [2080 mm, 1120 mm], [2080 mm, 1180 mm], [2000 mm, 1320 mm], [1010 mm, 1320 mm], [960 mm, 1180 mm]]) - circle(d: 712 mm, center: [1650 mm, 1560 mm]) }
+  right_foot = extrude(foot, 8 mm)
+  sketch foot_l on yz(76 mm) { f = polygon([[960 mm, 1120 mm], [2080 mm, 1120 mm], [2080 mm, 1180 mm], [2000 mm, 1320 mm], [1010 mm, 1320 mm], [960 mm, 1180 mm]]) - circle(d: 712 mm, center: [1650 mm, 1560 mm]) }
+  left_foot = extrude(foot_l, 8 mm)
+  sketch pads on xy(1129.5 mm) { p = repeat(rect(70 mm, 50 mm), at: [[411 mm, 988 mm], [411 mm, 1800 mm]]) }
+  foot_pads = extrude(pads, 10 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

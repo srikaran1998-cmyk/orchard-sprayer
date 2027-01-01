@@ -1,0 +1,55 @@
+partdown 3
+part "Turntable and mast pedestal" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by plasma then bend then weld then machine then coat
+
+  param pin_height = 1820 mm in 1700..1920 mm "Hinge pin height"
+  param tube_wall = 6 mm in 6..12 mm "Pedestal wall"
+  sketch ring_plan on xy(1191.5 mm) { r = circle(d: 612 mm) - circle(d: 540 mm) }
+  drive_ring = extrude(ring_plan, 40 mm)
+  sketch disc_plan on xy(1230 mm) { d = circle(d: 900 mm) }
+  disc = extrude(disc_plan, 20 mm)
+  // The pedestal is also the air duct, and its tail runs in the sleeve below the slew ring
+  sketch tube_plan on xy(1110 mm) { t = circle(d: 355.6 mm) }
+  pedestal = extrude(tube_plan, pin_height - 1110 mm)
+  sketch flange_plan on xy(pin_height - 25 mm) { f = circle(d: 460 mm) }
+  seat_flange = extrude(flange_plan, 25 mm)
+  // Two ears hold the hinge pin, wide apart to stop the mast twisting
+  sketch ear_plan on yz(150 mm) { e = circle(d: 110 mm, center: [-260 mm, pin_height]) + polygon([[-315 mm, pin_height], [-205 mm, pin_height], [-205 mm, pin_height - 60 mm], [-60 mm, pin_height - 60 mm], [-60 mm, 1250 mm], [-400 mm, 1250 mm]]) }
+  ear = extrude(ear_plan, 20 mm)
+  ears = mirror(ear, across: yz)
+  // Twin plates reach forward to the foot of the lift ram
+  sketch ram_arm_plan on yz(56 mm) { a = polygon([[-120 mm, 1250 mm], [-690 mm, 1250 mm], [-715 mm, 1300 mm], [-715 mm, 1385 mm], [-680 mm, 1425 mm], [-630 mm, 1425 mm], [-420 mm, 1500 mm], [-120 mm, 1560 mm]]) }
+  ram_arm = extrude(ram_arm_plan, 20 mm)
+  ram_arms = mirror(ram_arm, across: yz)
+  sketch tie_plan on xy(1250 mm) { t = rect(152 mm, 20 mm, center: [0, -560 mm]) + rect(152 mm, 20 mm, center: [0, -400 mm]) }
+  arm_ties = extrude(tie_plan, 22 mm)
+  // Rear and side gussets
+  sketch rear_gusset on yz { g = polygon([[160 mm, 1250 mm], [430 mm, 1250 mm], [430 mm, 1275 mm], [215 mm, pin_height - 80 mm], [160 mm, pin_height - 80 mm]]) }
+  rear_rib = extrude(rear_gusset, 15 mm, both: true)
+  sketch side_gusset on xz { g = polygon([[160 mm, 1250 mm], [430 mm, 1250 mm], [430 mm, 1275 mm], [215 mm, pin_height - 120 mm], [160 mm, pin_height - 120 mm]]) }
+  side_rib = extrude(side_gusset, 15 mm, both: true)
+  side_ribs = mirror(side_rib, across: yz)
+  // Fork for the upright lock pin behind the mast
+  sketch lock_plan on yz(18 mm) { l = polygon([[165 mm, pin_height - 120 mm], [235 mm, pin_height - 120 mm], [315 mm, pin_height - 40 mm], [315 mm, pin_height + 50 mm], [255 mm, pin_height + 50 mm], [235 mm, pin_height - 25 mm], [165 mm, pin_height - 25 mm]]) }
+  lock_cheek = extrude(lock_plan, 20 mm)
+  lock_cheeks = mirror(lock_cheek, across: yz)
+  // Outrigger plate carries the locking cylinder beside the fork
+  sketch latch_plan on yz(98 mm) { l = polygon([[120 mm, pin_height - 140 mm], [235 mm, pin_height - 140 mm], [325 mm, pin_height - 50 mm], [325 mm, pin_height + 60 mm], [245 mm, pin_height + 60 mm], [235 mm, pin_height - 25 mm], [120 mm, pin_height - 25 mm]]) }
+  latch_plate = extrude(latch_plan, 12 mm)
+  sketch bore_plan on xy(1050 mm) { b = circle(d: 355.6 mm - 2 * tube_wall) }
+  air_bore = cut(bore_plan)
+  sketch pin_plan on yz { p = circle(d: 50.5 mm, center: [-260 mm, pin_height]) + circle(d: 40.5 mm, center: [-660 mm, 1370 mm]) }
+  pin_bores = cut(pin_plan)
+  sketch lock_hole_plan on yz { p = circle(d: 30.5 mm, center: [285 mm, pin_height + 20 mm]) }
+  lock_bore = cut(lock_hole_plan)
+  bolts = hole(disc.top, at: ring(center: [0, 0], d: 575 mm, count: 20), d: 17.5 mm)
+  // Passage for the hoses that climb out of the twist tray
+  harness_slot = hole(disc.top, at: [[-300 mm, -300 mm], [-340 mm, -250 mm], [-375 mm, -190 mm]], d: 32 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, -260 mm, pin_height], z: [1, 0, 0], x: [0, 1, 0])
+  frame ram_foot = place(origin: [0, -660 mm, 1370 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lock = place(origin: [0, 285 mm, pin_height + 20 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, pin_height], z: [0, 0, 1], x: [1, 0, 0])
+}

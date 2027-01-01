@@ -1,0 +1,45 @@
+partdown 3
+part "Spray tank 2000 L" {
+  material "LLDPE" (density: 935 kg/m3)
+  color "#ece7d8"
+  made by mold as "Rotational moulding"
+
+  param length = 2050 mm in 1900..2100 mm "Tank length"
+  param width = 1870 mm in 1700..1870 mm "Tank width"
+  param height = 590 mm in 450..700 mm "Tank height"
+  param wall = 10 mm in 6..12 mm "Moulded wall"
+  // Wide and low, right across the deck just ahead of the axle, which keeps the water weight down
+  // Corrugated sides stiffen the thin wall, and the straps sit in two of the grooves
+  sketch plan on xy(1160 mm) {
+    body = rect(width, length, center: [0, -1165 mm], corner: 110 mm)
+    grooves = repeat(rect(36 mm, 70 mm), at: [[-width / 2, -1700 mm], [-width / 2, -1150 mm], [-width / 2, -350 mm], [width / 2, -1700 mm], [width / 2, -1150 mm], [width / 2, -350 mm]])
+    outline = round(body - grooves, 8 mm)
+  }
+  body = extrude(plan, height)
+  // Sump at the low point lets it drain fully
+  sketch sump_plan on xy(1160 mm) { s = circle(d: 260 mm, center: [720 mm, -1700 mm]) }
+  sump = extrude(sump_plan, 130 mm, down: true, draft: 6 deg)
+  top_round = fillet(edges(body.top, body.sides), 30 mm)
+  inside = shell(wall: wall)
+  // Wide filler neck for a basket filter
+  sketch neck_plan on body.top { n = circle(d: 420 mm, center: [560 mm, -1550 mm]) }
+  neck = extrude(neck_plan, 60 mm)
+  filler = hole(neck.top, at: [560 mm, -1550 mm], d: 390 mm, depth: 90 mm)
+  sketch vent_plan on body.top { v = circle(d: 60 mm, center: [600 mm, -500 mm]) }
+  vent_boss = extrude(vent_plan, 30 mm)
+  vent_hole = hole(vent_boss.top, at: [600 mm, -500 mm], d: 34 mm, depth: 60 mm)
+  // Wide return comes in through the top and ends low down, so the liquid rolls round instead of splashing
+  sketch return_plan on body.top { v = circle(d: 110 mm, center: [600 mm, -900 mm]) }
+  return_boss = extrude(return_plan, 20 mm)
+  return_port = hole(return_boss.top, at: [600 mm, -900 mm], d: 56 mm, depth: 50 mm)
+  sketch trim_plan on body.top { v = circle(d: 70 mm, center: [370 mm, -900 mm]) }
+  trim_boss = extrude(trim_plan, 20 mm)
+  trim_port = hole(trim_boss.top, at: [370 mm, -900 mm], d: 26 mm, depth: 50 mm)
+  // Moulded line and words show the level the return outlet must stay under
+  sketch level_plan on yz(937 mm) { m = rect(1900 mm, 6 mm, center: [-1165 mm, 1270 mm]) }
+  level_mark = extrude(level_plan, 3 mm)
+  sketch level_words on yz(940 mm) { a = text("MIN LEVEL FOR AGITATION", height: 46 mm, font: bold, at: [-1165 mm, 1330 mm], align: center) }
+  level_lettering = extrude(level_words, 2 mm)
+  drain_port = hole(sump.end, at: [720 mm, 1700 mm], d: 50 mm, depth: 30 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

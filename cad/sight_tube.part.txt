@@ -1,0 +1,11 @@
+partdown 3
+part "Sight tube and drain valve" {
+  material "Clear PVC and polypropylene" (density: 1200 kg/m3)
+  color "#9fd0c8"
+  bought
+  designation "Clear 16 mm level tube with polypropylene elbows, and 1 1/2 inch polypropylene drain valve"
+
+  // Level can be read from the ground, and the sump drains at its lowest point
+  tube_a = tube(along: [[935.3 mm, -800 mm, 1200 mm], [960 mm, -800 mm, 1200 mm], [960 mm, -800 mm, 1700 mm], [935.3 mm, -800 mm, 1700 mm]], d: 14 mm, bend: 10 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Head angle quadrant" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#a5763c"
+  made by laser then weld then coat
+
+  // Bolted to the tilting half. The operator swings the head by hand on the ground and pins it before the mast goes up
+  // why: a fixed angle saves the drive, its cable and its weight, and he sets it once for his trees
+  sketch plate on yz(240 mm) { p = ((circle(d: 400 mm) - circle(d: 300 mm)) & polygon([[0, 0], [-300 mm, 0], [-300 mm, -300 mm], [0, -300 mm]])) - repeat(circle(d: 17 mm), at: [[0, -175 mm], [-45 mm, -169 mm], [-87 mm, -152 mm], [-124 mm, -124 mm], [-130 mm, -117 mm]]) }
+  quadrant = extrude(plate, 12 mm)
+  // Handle to swing it by
+  sketch grip on yz(252 mm) { p = rect(150 mm, 30 mm, center: [-150 mm, -150 mm], corner: 8 mm) }
+  handle = extrude(grip, 24 mm)
+  sketch marks on yz(253 mm) { a = text("0", height: 26 mm, font: bold, at: [26 mm, -205 mm]) + text("45", height: 26 mm, font: bold, at: [-150 mm, -100 mm]) }
+  angles = extrude(marks, 1.5 mm)
+  color angles "#f2efe6"
+  frame tilt = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

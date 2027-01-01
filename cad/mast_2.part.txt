@@ -1,0 +1,35 @@
+partdown 3
+part "Mast middle stage" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#b9bfc4"
+  made by saw then weld then machine then coat
+
+  param length = 4800 mm in 4200..5400 mm "Stage length"
+  param od = 323.9 mm in 273..323.9 mm "Middle tube diameter"
+  param wall = 5 mm in 4..8 mm "Middle tube wall"
+  sketch tube_plan on xy { t = circle(d: od) }
+  middle_tube = extrude(tube_plan, length)
+  // Collar carries the sheaves and the head of the telescope ram
+  sketch rim_plan on xy(4712 mm) { f = circle(d: 380 mm) }
+  top_collar = extrude(rim_plan, 88 mm)
+  sketch lug_plan on xy(4712 mm) { c = rect(160 mm, 90 mm, center: [-222 mm, 0], corner: 10 mm) }
+  ram_lug = extrude(lug_plan, 40 mm)
+  // Cheeks hold the two rope sheaves astride the tube wall
+  sketch cheek_plan on yz { c = polygon([[165 mm, 4712 mm], [260 mm, 4712 mm], [262 mm, 4880 mm], [240 mm, 4902 mm], [206 mm, 4902 mm], [184 mm, 4880 mm], [165 mm, 4800 mm]]) }
+  mid_cheek = extrude(cheek_plan, 26 mm, both: true)
+  sketch cheek_b on yz(56 mm) { c = polygon([[165 mm, 4712 mm], [260 mm, 4712 mm], [262 mm, 4880 mm], [240 mm, 4902 mm], [206 mm, 4902 mm], [184 mm, 4880 mm], [165 mm, 4800 mm]]) }
+  right_cheek = extrude(cheek_b, 10 mm)
+  left_cheek = mirror(right_cheek, across: yz)
+  sketch eye_plan on xy(4720 mm) { e = rect(90 mm, 150 mm, center: [125 mm, 195 mm], corner: 10 mm) }
+  hose_eye = extrude(eye_plan, 16 mm)
+  sketch bore_plan on xy(-10 mm) { b = circle(d: od - 2 * wall) }
+  air_bore = cut(bore_plan)
+  sketch axle_plan on yz { p = circle(d: 20.5 mm, center: [223 mm, 4880 mm]) }
+  sheave_axle = cut(axle_plan)
+  sketch hole_plan on xy { p = circle(d: 36.5 mm, center: [-250 mm, 0]) + circle(d: 28 mm, center: [108 mm, 245 mm]) + circle(d: 28 mm, center: [142 mm, 245 mm]) }
+  ram_hole = cut(hole_plan)
+  // Slots pass the ropes through the collar outside the tube
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sheaves = place(origin: [0, 223 mm, 4880 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame ram_top = place(origin: [-250 mm, 0, 4712 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Self locking slew drive" {
+  material "Worm gearbox and motor" (density: 7850 kg/m3)
+  color "#3b6ea5"
+  bought
+  mass 30 kg
+  designation "Worm gearbox 60 to 1, self locking, with hydraulic motor, to hold 2500 Nm at the slewing ring with the power off, model to confirm"
+
+  sketch b on xy(1205 mm) { r = rect(136 mm, 200 mm, center: [224 mm, 3150 mm], corner: 14 mm) }
+  case = extrude(b, 129.5 mm)
+  bore = hole(case.top, at: [166 mm, 3150 mm], d: 46 mm, depth: 100 mm)
+  // Worm shaft end and hydraulic motor
+  sketch wx on yz(290 mm) { c = circle(d: 90 mm, center: [3150 mm, 1255 mm]) }
+  worm_end = extrude(wx, 30 mm)
+  sketch m on xz(-3245 mm) { c = circle(d: 84 mm, center: [235 mm, 1255 mm]) }
+  motor = extrude(m, 130 mm, down: true)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Filler lid" {
+  material "LLDPE" (density: 935 kg/m3)
+  color "#2f7f6e"
+  bought
+  designation "Hinged tank lid 400 mm with basket filter and clean container rinse"
+
+  sketch lid_plan on xy(1810.5 mm) { l = circle(d: 440 mm, center: [560 mm, -1550 mm]) }
+  lid = extrude(lid_plan, 26 mm)
+  soft = fillet(edges(lid.top, lid.sides), 10 mm)
+  sketch rib_plan on lid.top { r = circle(d: 260 mm, center: [560 mm, -1550 mm]) - circle(d: 236 mm, center: [560 mm, -1550 mm]) }
+  ribs = extrude(rib_plan, 8 mm)
+  sketch basket_plan on xy(1811 mm) { b = circle(d: 370 mm, center: [560 mm, -1550 mm]) - circle(d: 362 mm, center: [560 mm, -1550 mm]) }
+  basket = extrude(basket_plan, 220 mm, down: true)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

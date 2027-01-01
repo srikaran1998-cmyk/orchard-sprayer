@@ -1,0 +1,15 @@
+partdown 3
+part "Mast lock cylinder" {
+  material "Steel cylinder" (density: 6000 kg/m3)
+  color "#5b6166"
+  bought
+  designation "Hydraulic locking pin unit, 30 mm pin, 110 mm stroke, spring to lock, with in and out switches, piped through the mast seated switch"
+
+  sketch b on yz(110.5 mm) { c = circle(d: 70 mm) - circle(d: 31 mm) }
+  body = extrude(b, 120 mm)
+  sketch c on yz(230 mm) { c = circle(d: 70 mm) }
+  tail = extrude(c, 24 mm)
+  sketch s on xy(34 mm) { r = rect(60 mm, 30 mm, center: [175 mm, 0], corner: 4 mm) }
+  switch_box = extrude(s, 28 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

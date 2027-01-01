@@ -1,0 +1,11 @@
+partdown 3
+part "Rope sheave" {
+  material "PA6 cast nylon" (density: 1150 kg/m3)
+  color "#e39a24"
+  bought
+  designation "Rope sheave 150 mm, for Usha Martin 6x36 IWRC 8 mm rope, bronze bush, bend ratio to confirm"
+
+  sketch half on xz { s = polygon([[-8 mm, 11 mm], [8 mm, 11 mm], [8 mm, 79 mm], [6 mm, 79 mm], [2 mm, 71 mm], [-2 mm, 71 mm], [-6 mm, 79 mm], [-8 mm, 79 mm]]) }
+  wheel = revolve(half, axis: x)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

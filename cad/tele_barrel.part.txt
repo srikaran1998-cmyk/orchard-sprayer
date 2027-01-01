@@ -1,0 +1,17 @@
+partdown 3
+part "Telescope ram barrel" {
+  material "Honed steel tube" (density: 7850 kg/m3)
+  color "#5b6166"
+  bought
+  designation "Shri Maaruthi made to order plunger cylinder, 70 plunger, 3460 stroke, own relief at 45 bar, load holding valve on the port"
+
+  sketch t on xy(1100 mm) { b = circle(d: 90 mm) - circle(d: 76 mm) }
+  barrel = extrude(t, 3690 mm)
+  sketch c on xy(1070 mm) { b = circle(d: 90 mm) }
+  base_cap = extrude(c, 40 mm)
+  sketch g on xy(4755 mm) { b = circle(d: 100 mm) - circle(d: 70.6 mm) }
+  gland = extrude(g, 50 mm)
+  sketch v on xy(1020 mm) { b = rect(56 mm, 56 mm, corner: 6 mm) }
+  burst_valve = extrude(v, 55 mm)
+  frame axis = place(origin: [250 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

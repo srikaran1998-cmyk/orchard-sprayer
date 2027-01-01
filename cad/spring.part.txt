@@ -1,0 +1,22 @@
+partdown 3
+part "Leaf spring pack" {
+  material "EN45 spring steel" (density: 7850 kg/m3)
+  color "#3f4347"
+  bought
+  designation "Leaf spring 900 eye to eye, 60 wide, 11 leaf, 4 t, rate to confirm"
+
+  param y0 = 1200 mm in 300..1400 mm "Axle position"
+  // Underslung, so that nothing but the axle beam is above the springs and the drive shaft can pass over
+  // Leaves step back from the axle seat to the eyes
+  sketch pack_plan on yz(473 mm) {
+    pack = polygon([[y0 - 450 mm, 467 mm], [y0 - 250 mm, 539 mm], [y0 - 70 mm, 583 mm], [y0 + 70 mm, 583 mm], [y0 + 250 mm, 539 mm], [y0 + 450 mm, 467 mm], [y0 + 450 mm, 481 mm], [y0 + 340 mm, 531 mm], [y0 + 230 mm, 583 mm], [y0 + 150 mm, 613 mm], [y0 + 70 mm, 652.5 mm], [y0 - 70 mm, 652.5 mm], [y0 - 150 mm, 613 mm], [y0 - 230 mm, 583 mm], [y0 - 340 mm, 531 mm], [y0 - 450 mm, 481 mm]])
+    eyes = repeat(circle(d: 48 mm), at: [[y0 - 450 mm, 471 mm], [y0 + 450 mm, 471 mm]]) - repeat(circle(d: 20 mm), at: [[y0 - 450 mm, 471 mm], [y0 + 450 mm, 471 mm]])
+  }
+  pack = extrude(pack_plan, 54 mm)
+  // Top plate and U bolts clamp the pack to the axle
+  sketch clamp_plan on yz(462 mm) { c = rect(180 mm, 16 mm, center: [y0, 576 mm]) + rect(180 mm, 14 mm, center: [y0, 801 mm]) + rect(28 mm, 16 mm, center: [y0 - 72 mm, 560 mm]) + rect(28 mm, 16 mm, center: [y0 + 72 mm, 560 mm]) }
+  clamp = extrude(clamp_plan, 76 mm)
+  sketch bolt_plan on xy(570 mm) { b = repeat(circle(d: 16 mm), at: grid(center: [500 mm, y0], count: [2, 2], step: [67 mm, 175 mm])) }
+  u_bolts = extrude(bolt_plan, 245 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

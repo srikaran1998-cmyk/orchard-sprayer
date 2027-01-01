@@ -1,0 +1,22 @@
+partdown 3
+part "Travel pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c33d2e"
+  made by turn then weld then coat
+
+  // One loose piece: the bar caps the tube's crown and the shank pins it to the saddle lug
+  sketch p on xz(1470 mm) { c = circle(d: 30 mm, center: [20 mm, 2520 mm]) }
+  shank = extrude(p, 300 mm)
+  sketch a on xz(1470 mm) { c = rect(330 mm, 30 mm, center: [-135 mm, 2515 mm], corner: 8 mm) }
+  arm = extrude(a, 80 mm)
+  sketch hd on xz(1455 mm) { c = circle(d: 48 mm, center: [20 mm, 2520 mm]) }
+  head = extrude(hd, 15 mm)
+  // Flag says what must happen before the mast is lifted
+  sketch f on xz(1440 mm) { c = rect(420 mm, 130 mm, center: [20 mm, 2620 mm], corner: 10 mm) }
+  flag = extrude(f, 3 mm)
+  sketch t on xz(1437 mm) { a = text("PULL OUT", height: 40 mm, font: bold, at: [20 mm, 2640 mm], align: center) + text("BEFORE LIFTING", height: 34 mm, font: bold, at: [20 mm, 2585 mm], align: center) }
+  words = extrude(t, 1.5 mm)
+  color words "#f2efe6"
+  frame way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

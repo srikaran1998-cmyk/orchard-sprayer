@@ -1,0 +1,14 @@
+partdown 3
+part "Lift ram pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#8b9196"
+  made by turn then drill then coat
+
+  sketch p on yz(-84 mm) { c = circle(d: 40 mm) }
+  shank = extrude(p, 168 mm)
+  sketch h on yz(84 mm) { c = circle(d: 58 mm) }
+  head = extrude(h, 8 mm)
+  sketch k on yz(-92 mm) { c = circle(d: 58 mm) }
+  keeper = extrude(k, 8 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

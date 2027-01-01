@@ -1,0 +1,18 @@
+partdown 3
+part "Harness twist tray" {
+  material "304 stainless"
+  color "#8f969b"
+  made by laser then bend then weld
+
+  // Hoses and cables from the deck coil loosely in here, taking up 180 degrees each way
+  sketch cut_rear on xy(1361 mm) { r = circle(d: 1230 mm, center: [-200 mm, 3150 mm]) - circle(d: 940 mm, center: [-200 mm, 3150 mm]) }
+  floor = extrude(cut_rear, 2 mm)
+  sketch outer_plan on xy(1361 mm) { r = circle(d: 1230 mm, center: [-200 mm, 3150 mm]) - circle(d: 1226 mm, center: [-200 mm, 3150 mm]) }
+  outer_wall = extrude(outer_plan, 72 mm)
+  sketch inner_plan on xy(1361 mm) { r = circle(d: 944 mm, center: [-200 mm, 3150 mm]) - circle(d: 940 mm, center: [-200 mm, 3150 mm]) }
+  inner_wall = extrude(inner_plan, 60 mm)
+  // Entry gland plate where the deck trunking arrives
+  sketch gland_plan on yz(-822 mm) { g = rect(140 mm, 70 mm, center: [3000 mm, 1397 mm]) - repeat(circle(d: 26 mm), at: row(from: [2955 mm, 1398 mm], to: [3045 mm, 1398 mm], count: 3)) }
+  gland = extrude(gland_plan, 26 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

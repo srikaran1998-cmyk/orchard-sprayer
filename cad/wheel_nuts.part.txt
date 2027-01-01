@@ -1,0 +1,15 @@
+partdown 3
+part "Wheel studs and nuts" {
+  material "8.8 steel" (density: 7850 kg/m3)
+  color "#8b9196"
+  bought
+  designation "M20 x 1.5 wheel studs and cone nuts, 10 a side, to suit the hub"
+
+  sketch s_plan on yz(-34 mm) { s = spin(circle(d: 20 mm, center: [118 mm, 0]), count: 10) }
+  studs = extrude(s_plan, 84 mm)
+  sketch n_plan on yz(12.2 mm) { n = spin(move(ngon(6, across: 30 mm), by: [118 mm, 0]), count: 10) }
+  nuts = extrude(n_plan, 20 mm)
+  sketch h_plan on yz(-34 mm) { n = spin(circle(d: 28 mm, center: [118 mm, 0]), count: 10) }
+  heads = extrude(h_plan, 11 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

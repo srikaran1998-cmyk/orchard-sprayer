@@ -1,0 +1,13 @@
+partdown 3
+part "Slewing ring, geared half" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f969b"
+  bought
+  designation ""
+
+  // rough: module 6 is a guess that suits the listed 640.8 mm outside diameter
+  sketch g on xy(1141 mm) { teeth = gear(104, module: 6 mm) - circle(d: 539 mm) }
+  geared_ring = extrude(g, 50 mm)
+  bolts = hole(geared_ring.top, at: ring(center: [0, 0], d: 575 mm, count: 20), d: 17.5 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Guide pad, middle stage foot" {
+  material "UHMWPE" (density: 940 kg/m3)
+  color "#e9ebe6"
+  made by turn then saw
+  or made by turn, material "Phosphor bronze" (density: 8800 kg/m3)
+
+  // Split ring with shims behind, so wear can be taken up from outside
+  sketch ring_plan on xy { r = circle(d: 344.6 mm) - circle(d: 324.1 mm) - rect(250 mm, 3 mm, center: [125 mm, 0]) }
+  pad = extrude(ring_plan, 100 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

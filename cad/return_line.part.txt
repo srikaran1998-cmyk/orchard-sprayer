@@ -1,0 +1,25 @@
+partdown 3
+part "Agitation return" {
+  material "Polypropylene and reinforced hose" (density: 1100 kg/m3)
+  color "#2f7f6e"
+  bought
+  designation "40 mm return hose and dip tube with a 40 mm ball valve, and a 20 mm trim branch with its own valve. No jet and no venturi"
+
+  // Wide and slow on purpose: about 0.65 m/s at 40 L/min, which rolls the liquid round instead of whipping air into it
+  // why: a small jet foams the mix, and that foam is what makes the bubbles
+  main = tube(along: [[905 mm, -2300 mm, 1250 mm], [905 mm, -2300 mm, 1900 mm], [600 mm, -900 mm, 1900 mm]], d: 48 mm, bend: 150 mm)
+  sketch v on xy(1250 mm) { c = ngon(6, across: 86 mm, center: [905 mm, -2300 mm]) }
+  valve = extrude(v, 90 mm)
+  sketch h on xy(1346 mm) { c = rect(26 mm, 150 mm, center: [870 mm, -2250 mm], corner: 6 mm) }
+  handle = extrude(h, 14 mm)
+  // Dip tube inside the tank, turned along the wall just above the floor
+  dip = tube(along: [[600 mm, -900 mm, 1900 mm], [600 mm, -900 mm, 1230 mm], [830 mm, -1010 mm, 1230 mm]], d: 48 mm, bend: 90 mm)
+  // Small branch that can be opened up if a chemical needs more stirring, also under the liquid
+  trim = tube(along: [[905 mm, -2380 mm, 1250 mm], [905 mm, -2380 mm, 1880 mm], [370 mm, -900 mm, 1880 mm]], d: 26 mm, bend: 80 mm)
+  trim_dip = tube(along: [[370 mm, -900 mm, 1880 mm], [370 mm, -900 mm, 1290 mm], [140 mm, -900 mm, 1290 mm]], d: 26 mm, bend: 60 mm)
+  sketch tv on xy(1250 mm) { c = ngon(6, across: 54 mm, center: [870 mm, -2380 mm]) }
+  trim_valve = extrude(tv, 70 mm)
+  sketch th on xy(1326 mm) { c = rect(20 mm, 110 mm, center: [870 mm, -2430 mm], corner: 5 mm) }
+  trim_handle = extrude(th, 12 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

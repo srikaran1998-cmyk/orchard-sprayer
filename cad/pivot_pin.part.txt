@@ -1,0 +1,13 @@
+partdown 3
+part "Outrigger pivot pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#8b9196"
+  made by turn then drill then coat
+
+  sketch p_plan on xy(670 mm) { p = circle(d: 50 mm) }
+  pin = extrude(p_plan, 447 mm)
+  sketch h_plan on xy(1115.5 mm) { h = circle(d: 74 mm) }
+  head = extrude(h_plan, 8 mm)
+  // Swing lock pin with a pull ring
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

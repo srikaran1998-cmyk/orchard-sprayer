@@ -1,0 +1,17 @@
+partdown 3
+part "Mudguard" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by shear then bend then weld then coat
+
+  param y0 = 1200 mm in 300..1400 mm "Axle position"
+  // The tyre stands up through a notch in the deck, and this covers it with 60 mm to spare
+  sketch arc_plan on yz(620 mm) { a = (circle(d: 1586 mm, center: [y0, 730 mm]) - circle(d: 1580 mm, center: [y0, 730 mm])) & rect(1620 mm, 700 mm, center: [y0, 1250 mm]) }
+  guard = extrude(arc_plan, 500 mm)
+  sketch lip_plan on yz(1119 mm) { a = (circle(d: 1586 mm, center: [y0, 730 mm]) - circle(d: 1540 mm, center: [y0, 730 mm])) & rect(1620 mm, 700 mm, center: [y0, 1250 mm]) }
+  lip = extrude(lip_plan, 6 mm)
+  // Straps bolt the guard down to the deck
+  sketch strap_plan on xy(1118.2 mm) { p = repeat(rect(50 mm, 140 mm), at: [[700 mm, y0 - 720 mm], [700 mm, y0 + 720 mm], [900 mm, y0 - 720 mm], [900 mm, y0 + 720 mm]]) }
+  straps = extrude(strap_plan, 6 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

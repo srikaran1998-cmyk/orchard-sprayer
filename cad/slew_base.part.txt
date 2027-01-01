@@ -1,0 +1,17 @@
+partdown 3
+part "Slew base plate" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by plasma then drill then weld then coat
+
+  sketch plan on xy(1335 mm) { p = circle(d: 980 mm, center: [-200 mm, 3150 mm]) - circle(d: 400 mm, center: [-200 mm, 3150 mm]) - circle(d: 50 mm, center: [166 mm, 3150 mm]) }
+  plate = extrude(plan, 20 mm)
+  bolts = hole(plate.top, at: ring(center: [-200 mm, 3150 mm], d: 480 mm, count: 20), d: 17.5 mm)
+  // Rail behind the slew ring carries the stop dog
+  sketch bracket on yz(-290 mm) { b = polygon([[3590 mm, 1335.5 mm], [3634 mm, 1335.5 mm], [3634 mm, 1305 mm], [3790 mm, 1305 mm], [3880 mm, 1410 mm], [3880 mm, 1456 mm], [3769 mm, 1456 mm], [3769 mm, 1358 mm], [3590 mm, 1358 mm]]) }
+  bracket_a = extrude(bracket, 12 mm)
+  bracket_b = repeat(bracket_a, count: 2, by: [168 mm, 0, 0])
+  sketch rail_plan on xy(1450 mm) { r = (circle(d: 1470 mm, center: [-200 mm, 3150 mm]) - circle(d: 1210 mm, center: [-200 mm, 3150 mm])) & polygon([[-200 mm, 3150 mm], [-520 mm, 3950 mm], [120 mm, 3950 mm]]) }
+  stop_rail = extrude(rail_plan, 12 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

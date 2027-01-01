@@ -1,0 +1,29 @@
+partdown 3
+part "Front stand sleeve" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#e39a24"
+  made by saw then plasma then weld then coat
+
+  // One upright leg in the middle of the front beam: the tractor steadies the front, this carries the weight
+  sketch sleeve_plan on xy(560 mm) { r = rect(120 mm, 120 mm, corner: 10 mm) }
+  sleeve = extrude(sleeve_plan, 1200 mm)
+  sketch collar_plan on xy(560 mm) { r = rect(140 mm, 140 mm, corner: 12 mm) }
+  mouth_collar = extrude(collar_plan, 60 mm)
+  sketch bore_plan on xy(550 mm) { r = rect(108 mm, 108 mm, corner: 4 mm) }
+  sleeve_bore = cut(bore_plan)
+  sketch cap_plan on xy(1752 mm) { r = rect(120 mm, 120 mm, corner: 10 mm) }
+  cap = extrude(cap_plan, 8 mm)
+  sketch cheek_plan on xz { c = circle(d: 80 mm, center: [0, 1712 mm]) }
+  cheeks = extrude(cheek_plan, 144 mm, both: true)
+  sketch clear_plan on xy(1752 mm) { r = rect(108 mm, 108 mm, corner: 4 mm) }
+  clear_inside = cut(clear_plan, depth: 150 mm)
+  sketch pin_plan on xz { c = circle(d: 35.2 mm, center: [0, 1712 mm]) }
+  head_pin_bore = cut(pin_plan)
+  // Side plates wrap over and under the front beam and are welded to it
+  sketch wrap_plan on yz(60 mm) { p = polygon([[-50 mm, 700 mm], [80 mm, 780 mm], [150 mm, 905 mm], [150 mm, 914.8 mm], [60.2 mm, 914.8 mm], [60.2 mm, 1115.2 mm], [150 mm, 1115.2 mm], [150 mm, 1130 mm], [80 mm, 1260 mm], [-50 mm, 1340 mm]]) }
+  wrap = extrude(wrap_plan, 12 mm)
+  wraps = mirror(wrap, across: yz)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame head_pin = place(origin: [0, 0, 1712 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

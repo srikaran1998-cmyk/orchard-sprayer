@@ -1,0 +1,18 @@
+partdown 3
+part "Front stand pressure switch" {
+  material "304 stainless"
+  color "#c9ced2"
+  bought
+  designation "Hydraulic pressure switch, 1/4 BSP, normally open, closes at about 135 bar rising, IP67, teed into the front stand ram's extend port, maker to confirm"
+
+  // why: the front prop carries 40.1 kN folded, which is 129 bar on a 63 bore. A switch set at
+  //      135 bar proves about 42 kN, so the lamp only lights when the prop is really loaded.
+  //      A broken wire reads as no load, so the mast still cannot be raised.
+  sketch body_plan on xz(-60 mm) { b = circle(d: 38 mm, center: [230 mm, -430 mm]) }
+  body = extrude(body_plan, 62 mm)
+  sketch hex_plan on xz(-80 mm) { h = circle(d: 30 mm, center: [230 mm, -430 mm]) }
+  hex = extrude(hex_plan, 20 mm)
+  sketch plug_plan on xy(-10 mm) { p = circle(d: 18 mm, center: [230 mm, 70 mm]) }
+  plug = extrude(plug_plan, 36 mm, down: true)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

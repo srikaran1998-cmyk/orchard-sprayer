@@ -1,0 +1,13 @@
+partdown 3
+part "Wheel W15L x 28" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#c9a13a"
+  bought
+  designation "Tractor disc wheel W15L x 28, 10 stud on 236 mm, near zero offset, to confirm with the hub and with room for a 400 mm brake drum later"
+
+  sketch rim_plan on xz { r = rect(390 mm, 8 mm, center: [0, 352 mm]) + rect(7 mm, 36 mm, center: [-191.5 mm, 368 mm]) + rect(7 mm, 36 mm, center: [191.5 mm, 368 mm]) + rect(12 mm, 261.5 mm, center: [-3 mm, 219.25 mm]) }
+  wheel = revolve(rim_plan, axis: x)
+  sketch hole_plan on yz(20 mm) { h = spin(circle(d: 60 mm, center: [240 mm, 0]), count: 8) + spin(circle(d: 21 mm, center: [118 mm, 0]), count: 10) }
+  holes = cut(hole_plan, depth: 60 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

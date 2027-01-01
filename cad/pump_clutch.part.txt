@@ -1,0 +1,17 @@
+partdown 3
+part "Spray pump clutch" {
+  material "Steel and aluminium" (density: 6500 kg/m3)
+  color "#3b6ea5"
+  bought
+  mass 7 kg
+  designation "12 V electromagnetic clutch, 90 Nm, on the pump input, switched from the portable control box, torque to confirm"
+
+  // Lets the pump stand still while the legs and the mast still work
+  sketch b on xz(-2210 mm) { c = circle(d: 200 mm, center: [-120 mm, 900 mm]) - circle(d: 40 mm, center: [-120 mm, 900 mm]) }
+  body = extrude(b, 70 mm)
+  sketch a on xz(-2140 mm) { c = circle(d: 206 mm, center: [-120 mm, 900 mm]) - circle(d: 150 mm, center: [-120 mm, 900 mm]) }
+  armature = extrude(a, 10 mm)
+  sketch t on xz(-2130 mm) { c = rect(20 mm, 120 mm, center: [-120 mm, 1000 mm]) }
+  anti_turn = extrude(t, 8 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

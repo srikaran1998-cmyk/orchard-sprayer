@@ -1,0 +1,13 @@
+partdown 3
+part "Belt pulleys and clutch" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#5b6166"
+  bought
+  designation "Two 180 mm SPA pulleys, two belts, 12 V electromagnetic clutch 60 Nm on the upper one"
+
+  sketch a on yz(2 mm) { c = circle(d: 180 mm, center: [1650 mm, 900 mm]) + circle(d: 180 mm, center: [1650 mm, 1560 mm]) - circle(d: 45.4 mm, center: [1650 mm, 1560 mm]) - circle(d: 40.4 mm, center: [1650 mm, 900 mm]) }
+  discs = extrude(a, 34 mm)
+  sketch belt on yz(8 mm) { b = slot(from: [1650 mm, 900 mm], to: [1650 mm, 1560 mm], width: 186 mm) - slot(from: [1650 mm, 900 mm], to: [1650 mm, 1560 mm], width: 170 mm) }
+  belts = extrude(belt, 22 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

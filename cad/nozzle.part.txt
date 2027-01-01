@@ -1,0 +1,15 @@
+partdown 3
+part "Hollow cone nozzle" {
+  material "Alumina ceramic and PP body" (density: 1600 kg/m3)
+  color "#d0567f"
+  bought
+  designation "Albuz ATR 80 ceramic hollow cone nozzle in a stainless body with diaphragm check valve, 6.3 L/min at 15 bar, size to confirm"
+
+  sketch b on xy(10.2 mm) { c = circle(d: 24 mm) }
+  body = extrude(b, 26 mm)
+  sketch n on xy(36 mm) { c = ngon(6, across: 26 mm) }
+  cap = extrude(n, 12 mm)
+  sketch t on xy(48 mm) { c = circle(d: 14 mm) }
+  tip = extrude(t, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Head angle pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c33d2e"
+  made by turn then coat
+
+  // Dropped through the quadrant to hold the head at its set angle, on a lanyard so it cannot be lost
+  sketch p on yz(234 mm) { c = circle(d: 16 mm, center: [0, -175 mm]) }
+  shank = extrude(p, 34 mm)
+  sketch h on yz(222 mm) { c = circle(d: 34 mm, center: [0, -175 mm]) }
+  head = extrude(h, 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

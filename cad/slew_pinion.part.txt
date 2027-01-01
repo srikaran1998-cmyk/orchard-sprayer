@@ -1,0 +1,12 @@
+partdown 3
+part "Slew pinion" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#c9a13a"
+  made by machine then heat_treat
+
+  sketch g on xy(1143 mm) { teeth = gear(18, module: 6 mm, turn: 170 deg, backlash: 0.3 mm) }
+  pinion = extrude(g, 46 mm)
+  sketch s on xy(1090 mm) { c = circle(d: 45 mm) }
+  shaft = extrude(s, 95 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

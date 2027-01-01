@@ -1,0 +1,11 @@
+partdown 3
+part "Wiper seal, lower joint" {
+  material "EPDM rubber" (density: 1200 kg/m3)
+  color "#2d2e2f"
+  bought
+  designation "Wiper ring for 323.9 mm tube"
+
+  sketch r on xy { c = circle(d: 384 mm) - circle(d: 324.3 mm) }
+  ring = extrude(r, 12 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

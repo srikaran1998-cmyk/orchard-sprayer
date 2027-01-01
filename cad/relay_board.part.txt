@@ -1,0 +1,15 @@
+partdown 3
+part "Relay board" {
+  material "Aluminium" (density: 2700 kg/m3)
+  color "#3a3f44"
+  bought
+  mass 2.5 kg
+  designation "Sealed relay and fuse box: one relay per valve, two safety relays for the lift interlock, no programmable controller and no screen"
+
+  // Plain relay wiring: a broken wire drops a relay out, which closes its valve
+  sketch p on yz(-852 mm) { r = rect(400 mm, 180 mm, center: [2200 mm, 1330 mm], corner: 6 mm) }
+  plate = extrude(p, 4 mm)
+  sketch m on yz(-848.2 mm) { r = repeat(rect(36 mm, 36 mm, corner: 3 mm), at: grid(center: [2200 mm, 1330 mm], count: [8, 3], step: [46 mm, 46 mm])) }
+  relays = extrude(m, 34 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

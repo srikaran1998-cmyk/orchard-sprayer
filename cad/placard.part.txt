@@ -1,0 +1,21 @@
+partdown 3
+part "Limits plate" {
+  material "Aluminium" (density: 2700 kg/m3)
+  color "#f2efe6"
+  made by "screen printing"
+
+  // rough: 5 km/h stands for walking pace, and the spraying wind limit is left blank, both for the engineer to settle
+  // why: the mast reaches 14.5 m, so the overhead line warning leads the plate and is the largest text on it
+  sketch p on xz(-3615 mm) { c = rect(560 mm, 380 mm, center: [480 mm, 1055 mm], corner: 8 mm) }
+  plate = extrude(p, 3 mm, down: true)
+  sketch t on plate.back { a = text("DANGER: OVERHEAD LINES", height: 34 mm, font: bold, at: [-480 mm, 1212 mm], align: center) + text("MAST REACHES 14.5 m. LOOK UP", height: 26 mm, font: bold, at: [-480 mm, 1167 mm], align: center) + text("WIND MAX 10 m/s TO STAND", height: 30 mm, font: bold, at: [-480 mm, 1105 mm], align: center) + text("SPRAYING WIND MAX ___ m/s", height: 30 mm, font: bold, at: [-480 mm, 1055 mm], align: center) + text("SLOPE MAX 3 deg", height: 30 mm, font: bold, at: [-480 mm, 1000 mm], align: center) + text("NO BRAKES: WALKING PACE", height: 26 mm, font: bold, at: [-480 mm, 945 mm], align: center) }
+  words = extrude(t, 1 mm)
+  color words "#c33d2e"
+  // Second plate faces the tractor driver
+  sketch q on xz(3001 mm) { c = rect(400 mm, 250 mm, center: [-250 mm, 1050 mm], corner: 8 mm) }
+  front_plate = extrude(q, 3 mm)
+  sketch u on xz(3003.9 mm) { a = text("MAST 14.5 m: LOOK UP", height: 24 mm, font: bold, at: [-250 mm, 1140 mm], align: center) + text("NO BRAKES", height: 42 mm, font: bold, at: [-250 mm, 1040 mm], align: center) + text("WALKING PACE ONLY", height: 26 mm, font: bold, at: [-250 mm, 977 mm], align: center) }
+  front_words = extrude(u, 1 mm)
+  color front_words "#c33d2e"
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

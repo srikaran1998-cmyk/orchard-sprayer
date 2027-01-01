@@ -1,0 +1,15 @@
+partdown 3
+part "Suction filter" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#2f7f6e"
+  bought
+  designation "Suction filter 50 mesh, 1 1/2 inch, with shut off"
+
+  sketch b on xy(1119.5 mm) { c = rect(160 mm, 120 mm, center: [660 mm, -2500 mm], corner: 10 mm) }
+  foot = extrude(b, 12 mm)
+  sketch f on xy(1130 mm) { c = circle(d: 120 mm, center: [660 mm, -2500 mm]) }
+  bowl = extrude(f, 230 mm)
+  sketch h on xy(1355 mm) { c = circle(d: 145 mm, center: [660 mm, -2500 mm]) }
+  head = extrude(h, 50 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

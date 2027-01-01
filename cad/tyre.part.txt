@@ -1,0 +1,17 @@
+partdown 3
+part "Tyre 16.9-28" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2d2e2f"
+  bought
+  // rough: mass is an estimate, and the load rating is to be confirmed with the maker
+  mass 125 kg
+  designation "Tractor rear tyre 16.9-28, about 1460 x 430 mm, 12 ply, load at walking pace to confirm, commonly stocked in Coimbatore"
+
+  sketch casing_x on xz { c = polygon([[-215 mm, 330 mm], [-215 mm, 360 mm], [-250 mm, 390 mm], [-262 mm, 520 mm], [-250 mm, 660 mm], [-215 mm, 715 mm], [-120 mm, 730 mm], [120 mm, 730 mm], [215 mm, 715 mm], [250 mm, 660 mm], [262 mm, 520 mm], [250 mm, 390 mm], [215 mm, 360 mm], [215 mm, 330 mm], [200 mm, 330 mm], [200 mm, 368 mm], [232 mm, 400 mm], [243 mm, 520 mm], [232 mm, 648 mm], [200 mm, 700 mm], [120 mm, 700 mm], [-120 mm, 700 mm], [-200 mm, 700 mm], [-232 mm, 648 mm], [-243 mm, 520 mm], [-232 mm, 400 mm], [-200 mm, 368 mm], [-200 mm, 330 mm]]) }
+  casing = revolve(casing_x, axis: x)
+  // Lugs, drawn as plain bars
+  sketch lug_plan on xy(735 mm) { g = stroke([[-240 mm, -130 mm], [-40 mm, 40 mm], [40 mm, 40 mm], [240 mm, -130 mm]], width: 60 mm) }
+  lugs = extrude(lug_plan, 26 mm, down: true)
+  tread = spin(lugs, count: 22, about: x)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

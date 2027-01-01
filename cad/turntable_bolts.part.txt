@@ -1,0 +1,13 @@
+partdown 3
+part "Slewing ring bolts" {
+  material "10.9 steel" (density: 7850 kg/m3)
+  color "#b9bfc4"
+  bought
+  designation "M16 grade 10.9 bolts with hardened washers, 40 off, length and torque from the ring maker"
+
+  sketch w on xy(1250.1 mm) { b = repeat(circle(d: 30 mm), at: [[273.43 mm, 88.84 mm], [232.59 mm, 168.99 mm], [168.99 mm, 232.59 mm], [88.84 mm, 273.43 mm], [-88.84 mm, 273.43 mm], [-168.99 mm, 232.59 mm], [-232.59 mm, 168.99 mm], [-273.43 mm, 88.84 mm], [-273.43 mm, -88.84 mm], [-232.59 mm, -168.99 mm], [-0.00 mm, -287.50 mm], [232.59 mm, -168.99 mm], [273.43 mm, -88.84 mm]]) }
+  washers = extrude(w, 3 mm)
+  sketch h on xy(1253 mm) { b = repeat(ngon(6, across: 24 mm), at: [[273.43 mm, 88.84 mm], [232.59 mm, 168.99 mm], [168.99 mm, 232.59 mm], [88.84 mm, 273.43 mm], [-88.84 mm, 273.43 mm], [-168.99 mm, 232.59 mm], [-232.59 mm, 168.99 mm], [-273.43 mm, 88.84 mm], [-273.43 mm, -88.84 mm], [-232.59 mm, -168.99 mm], [-0.00 mm, -287.50 mm], [232.59 mm, -168.99 mm], [273.43 mm, -88.84 mm]]) }
+  heads = extrude(h, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

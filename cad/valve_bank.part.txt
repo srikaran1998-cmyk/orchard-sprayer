@@ -1,0 +1,20 @@
+partdown 3
+part "Solenoid valve bank" {
+  material "Anodised aluminium" (density: 2900 kg/m3)
+  color "#a5763c"
+  bought
+  designation "Six Polyhydron DE 06 CETOP 03 solenoid valves on one manifold with a PPRU 10 relief and unloading valve, 12 V coils, spring centred and closed with no power, model to confirm"
+
+  sketch s on xy(1122.5 mm) { l = repeat(rect(50 mm, 50 mm) - rect(42 mm, 42 mm), at: [[-720 mm, 1955 mm], [-720 mm, 2345 mm]]) }
+  posts = extrude(s, 330 mm)
+  sketch p on xy(1444 mm) { l = rect(200 mm, 480 mm, center: [-720 mm, 2150 mm], corner: 8 mm) }
+  shelf = extrude(p, 8 mm)
+  sketch m on xy(1451 mm) { l = rect(130 mm, 440 mm, center: [-720 mm, 2150 mm], corner: 6 mm) }
+  manifold = extrude(m, 80 mm)
+  // Each function has its own solenoid, switched from the portable control box through a plain relay
+  sketch c on yz(-656 mm) { l = repeat(circle(d: 40 mm), at: row(from: [1960 mm, 1492 mm], to: [2340 mm, 1492 mm], count: 6)) }
+  coils = extrude(c, 70 mm)
+  sketch v on xy(1530 mm) { l = repeat(rect(80 mm, 42 mm, corner: 4 mm), at: row(from: [-720 mm, 1960 mm], to: [-720 mm, 2340 mm], count: 6)) }
+  sections = extrude(v, 40 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

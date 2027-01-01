@@ -1,0 +1,14 @@
+partdown 3
+part "Travel pin switch" {
+  material "Zinc alloy" (density: 2500 kg/m3)
+  color "#e3c21f"
+  bought
+  designation "Safety limit switch, IP69K, forced opening contacts, wired in series with the mast lift valve"
+
+  // Its lever rests on the pin, so the lift valve gets no power until the pin is right out
+  sketch b on yz(-9.8 mm) { c = rect(56 mm, 86 mm, center: [-2530 mm, 2540 mm], corner: 8 mm) }
+  box = extrude(b, 48 mm)
+  sketch a on yz(20 mm) { c = rect(24 mm, 10 mm, center: [-2497.5 mm, 2547 mm]) }
+  lever = extrude(a, 12 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

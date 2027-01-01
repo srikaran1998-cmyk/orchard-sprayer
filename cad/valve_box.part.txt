@@ -1,0 +1,22 @@
+partdown 3
+part "Locked valve box" {
+  material "316 stainless"
+  color "#8f969b"
+  made by laser then bend then weld
+
+  // Closed, sealed and locked: no switches or levers out here, because the spray gets everywhere
+  sketch b on xy(1120 mm) { r = rect(290 mm, 580 mm, center: [-712 mm, 2200 mm], corner: 12 mm) }
+  box = extrude(b, 560 mm)
+  hollow = shell(wall: 2 mm)
+  sketch lid_plan on xy(1680.5 mm) { r = rect(320 mm, 610 mm, center: [-712 mm, 2200 mm], corner: 14 mm) }
+  rain_lid = extrude(lid_plan, 12 mm)
+  sketch h on yz(-869 mm) { r = rect(40 mm, 70 mm, center: [2200 mm, 1690 mm], corner: 6 mm) }
+  hasp = extrude(h, 12.2 mm)
+  sketch k on yz(-879 mm) { r = rect(44 mm, 40 mm, center: [2200 mm, 1660 mm], corner: 8 mm) }
+  padlock = extrude(k, 14 mm)
+  color padlock "#c9a13a"
+  // Sealed glands for the hoses and cables, on the side away from the spray
+  sketch g on xz(-2439.5 mm) { r = repeat(circle(d: 28 mm), at: row(from: [-820 mm, 1170 mm], to: [-620 mm, 1170 mm], count: 5)) }
+  glands = extrude(g, 14 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

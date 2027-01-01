@@ -1,0 +1,15 @@
+partdown 3
+part "Rope failure catch" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#c33d2e"
+  made by machine then heat_treat then coat
+
+  // Two toothed cams meant to bite the top stage if either rope goes slack, with a switch that stops the ram
+  sketch b on xy(4811.5 mm) { r = (circle(d: 376 mm) - circle(d: 292 mm)) & polygon([[0, 0], [-230 mm, -120 mm], [-60 mm, -300 mm], [60 mm, -300 mm], [230 mm, -120 mm]]) }
+  carrier = extrude(b, 12 mm)
+  sketch c on xy(4822 mm) { r = repeat(circle(d: 40 mm), at: [[-90 mm, -141 mm], [90 mm, -141 mm]]) }
+  cams = extrude(c, 22 mm)
+  sketch s on xy(4822 mm) { r = rect(50 mm, 26 mm, center: [0, -168 mm]) }
+  slack_switch = extrude(s, 22 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
