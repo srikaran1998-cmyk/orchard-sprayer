@@ -1,0 +1,18 @@
+partdown 3
+part "Belt guard, half" {
+  material "S275 steel sheet" (density: 7850 kg/m3)
+  color "#e39a24"
+  made by laser then bend then weld then coat
+
+  // Fully closed guard around the pulleys, belts and electric clutch
+  sketch wall_plan on yz(-8 mm) { s = slot(from: [1650 mm, 900 mm], to: [1650 mm, 1560 mm], width: 260 mm) - slot(from: [1650 mm, 900 mm], to: [1650 mm, 1560 mm], width: 254 mm) }
+  wall = extrude(wall_plan, 50 mm)
+  sketch back_plan on yz(40 mm) { s = slot(from: [1650 mm, 900 mm], to: [1650 mm, 1560 mm], width: 260 mm) - circle(d: 60 mm, center: [1650 mm, 1560 mm]) }
+  back = extrude(back_plan, 4 mm)
+  // Two halves bolt together, so it goes round shafts that are already in place
+  sketch lug_plan on yz(10 mm) { l = rect(26 mm, 24 mm, center: [1515 mm, 1230 mm]) + rect(26 mm, 24 mm, center: [1785 mm, 1230 mm]) }
+  lugs = extrude(lug_plan, 24 mm)
+  param half: count = 0 in 0..1
+  joint_line = split(by: xy(1230 mm), half: half)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

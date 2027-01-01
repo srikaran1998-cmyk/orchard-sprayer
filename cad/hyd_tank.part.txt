@@ -1,0 +1,20 @@
+partdown 3
+part "Hydraulic reservoir 60 L" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by laser then bend then weld then coat
+  // Includes 52 kg of oil
+  mass 86 kg
+
+  sketch b on xy(1150 mm) { c = rect(360 mm, 480 mm, center: [784 mm, 3140 mm], corner: 30 mm) }
+  body = extrude(b, 380 mm)
+  soft = fillet(edges(body.top, body.sides), 14 mm)
+  hollow = shell(wall: 3 mm)
+  sketch feet_plan on xy(1119 mm) { f = repeat(rect(300 mm, 40 mm), at: [[784 mm, 2970 mm], [784 mm, 3310 mm]]) }
+  feet = extrude(feet_plan, 33 mm)
+  sketch cap on xy(1529 mm) { c = circle(d: 80 mm, center: [724 mm, 3030 mm]) + circle(d: 110 mm, center: [824 mm, 3260 mm]) }
+  caps = extrude(cap, 45 mm)
+  sketch glass on yz(596 mm) { g = slot(from: [3140 mm, 1230 mm], to: [3140 mm, 1440 mm], width: 30 mm) }
+  level_glass = extrude(glass, 14 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

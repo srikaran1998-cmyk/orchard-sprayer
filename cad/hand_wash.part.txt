@@ -1,0 +1,19 @@
+partdown 3
+part "Hand wash tank 20 L" {
+  material "LLDPE" (density: 935 kg/m3)
+  color "#7fb3d1"
+  bought
+  mass 6 kg
+  designation "20 L clean water tank with tap, on its own, no link to the spray circuit"
+
+  sketch p on xy(1119.5 mm) { c = repeat(rect(40 mm, 40 mm), at: grid(center: [-790 mm, -2800 mm], count: [2, 2], step: [230 mm, 210 mm])) }
+  stand = extrude(p, 340 mm)
+  sketch b on xy(1450 mm) { c = rect(290 mm, 270 mm, center: [-790 mm, -2800 mm], corner: 40 mm) }
+  tank = extrude(b, 300 mm)
+  soft = fillet(edges(tank.top, tank.sides), 20 mm)
+  sketch c on xy(1749 mm) { c = circle(d: 110 mm, center: [-790 mm, -2800 mm]) }
+  cap = extrude(c, 26 mm)
+  sketch t on yz(-990 mm) { c = circle(d: 26 mm, center: [-2800 mm, 1490 mm]) }
+  tap = extrude(t, 60 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

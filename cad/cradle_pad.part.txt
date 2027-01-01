@@ -1,0 +1,15 @@
+partdown 3
+part "Cradle liner" {
+  material "UHMWPE" (density: 940 kg/m3)
+  color "#e9ebe6"
+  made by cnc_router
+
+  // Sits in the saddle so the tube rests on plastic, not on bare steel
+  // Lower 126 deg of a ring: any higher and it fouls the telescope ram bracket on mast_1
+  sketch l on xz(1575 mm) {
+    ring = circle(d: 392 mm, center: [-200 mm, 2301 mm]) - circle(d: 366 mm, center: [-200 mm, 2301 mm])
+    c = ring - rect(420 mm, 400 mm, center: [-200 mm, 2412 mm])
+  }
+  liner = extrude(l, 90 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

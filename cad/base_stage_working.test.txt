@@ -1,0 +1,89 @@
+{
+ "title": "Mast base in a gust",
+ "format": "5.163",
+ "target": 3,
+ "body": "mast_1",
+ "inputs": [
+  "mast_2.mass + mast_3.mass + head_cap.mass + head_socket.mass",
+  "mast_1.length",
+  "mast_1.wall"
+ ],
+ "partMaterial": "Structural steel E250",
+ "madeFor": {
+  "loads": "source=d23woqu2166136261;axis=z;parts=09qs4,1,0 153p1,1,1 232r6,1,0 23y8n,1,0 3e094,1,0 3vn4c,1,1 46806,1,1 48bjd,1,0 49k5b,2,0 4blmt,1,0 4h85k,1,0 5iq8h,2,0 5qq9i,1,0 5y5cs,1,0 5zzoo,1,0 6bjk0,1,0 6xrmf,2,0 7kl9b,1,0 88mk3,1,0 88rj9,1,1 8h808,1,0 99i3x,1,0 9v9jt,1,0 9wtg7,1,0 a23mr,3,0 adnuc,1,0 afv6m,1,0 al1va,2,0 awxrx,1,0 bk7x7,1,0 boqvc,1,0 byzyy,1,0 c4t5y,2,1 cbv5y,1,1 ccdap,1,0 cfoah,1,0 cwbif,1,0 cy6qc,1,0 cyz8d,1,1 d0qiw,2,0 d3a2r,1,0 ddboi,1,0 dowef,3,0 e0va6,1,0 e6hvz,1,0 e7u6n,1,0 ebwhi,1,0 ecbcq,1,0 ewqr7,1,0 fclsk,1,1 fos2y,1,0 g1jxp,1,0 gd2eb,1,1 h3uct,1,0 h55p5,1,1 h76wg,1,1 j22x8,1,0 jj1a3,2,0 jsa7s,1,0 jui1l,1,0 jwgp7,1,1 k5ut0,1,0 k9e63,1,0 kyv5u,2,0 l1ody,1,0 l3yz8,1,0 lglao,1,0 lqco9,1,0 mmhde,1,0 mumgh,2,0 ncntm,1,0 nin1v,1,0 nnsyk,1,0 nxde6,1,0 ny3a5,1,0 o2mfw,1,0 o8l2h,1,0 ohmna,1,0 om5el,2,0 oszu8,1,0 owfo3,3,0 p0ytg,3,0 r25ae,1,0 s24c0,2,0 s2oq2,2,1 s3a4v,3,0 sdpip,1,0 so56d,1,1 sqskw,1,0 szf2f,1,0 t34kg,1,0 tp2r7,1,0 udch3,1,1 uqmty,1,0 v1i4k,1,0 vgf6h,1,1 vogub,1,1 vtzbv,1,0 vz3gq,2,0 w3n83,1,1 wae3a,1,0 wjz9k,1,1 wyqk6,1,0 xaoyo,2,0 xlkzh,2,0 zgwy3,3,0 zidtq,1,0 zii93,1,0 zjvlw,1,0 znb2c,4,0 ztp37,1,0;153p1:contact=-300,230,-300,230 -315,505,-315,450 -54.6,4820,-54.6,60;3vn4c:contact=-300,230,-156.4,156.4 -315,505,-156.4,142.3 -54.6,4820,290,390;46806:contact=-300,230,-285,-215 -315,505,-35,35 -54.6,4820,1151,4820;88rj9:contact=-300,230,-300,-200 -315,505,-48.7,48.7 -54.6,4820,1020,4805;c4t5y:contact=-300,230,82,168 -315,505,203,287 -54.6,4820,4716.2,4756.2;cbv5y:contact=-300,230,-172.1,172.3 -315,505,-172.3,172.3 -54.6,4820,150,250;cyz8d:contact=-300,230,-135,136.5 -315,505,-136.1,148.5 -54.6,4820,280,4820;fclsk:contact=-300,230,-300,190 -315,505,-189.6,270 -54.6,4820,140,4820;gd2eb:contact=-300,230,-191.8,192 -315,505,-192,192 -54.6,4820,4820,4820;h55p5:contact=-300,230,-172.5,172.7 -315,505,-172.7,172.7 -54.6,4820,4690,4790;h76wg:contact=-300,230,110.5,230 -315,505,250.1,320 -54.6,4820,-15,82;jwgp7:contact=-300,230,77,173 -315,505,-289.5,277.7 -54.6,4820,1350,3950;s2oq2:contact=-300,230,-92,92 -315,505,-288.9,-231 -54.6,4820,1471,1529;so56d:contact=-300,230,-48,122 -315,505,270,300 -54.6,4820,5,35;udch3:contact=-300,230,-156.9,156.9 -315,505,-156.9,142.7 -54.6,4820,4820,4820;vgf6h:contact=-300,230,-50,50 -315,505,-315,-213.5 -54.6,4820,403.7,1544.8;vogub:contact=-300,230,-72,19.5 -315,505,443.4,496.6 -54.6,4820,877,923;w3n83:contact=-300,230,-192,192 -315,505,-295.9,-224 -54.6,4820,-36,36;wjz9k:contact=-300,230,20,230 -315,505,260.2,505 -54.6,4820,690.1,1109.9;153p1:material=Structural steel E250;w3n83:material=4140 steel;so56d:material=4140 steel;mast_2.mass + mast_3.mass + head_cap.mass + head_socket.mass @ mast_2.mass:g1:219547.3 mast_3.mass:g1:158841 head_cap.mass:g1:15481.59 head_socket.mass:g1:21333.51 @ mast_2.mass+mast_3.mass+head_cap.mass+head_socket.mass=415203.5;mast_1.length @ mast_1.length:mm1:4800 @ mast_1.length=4800;mast_1.wall @ mast_1.wall:mm1:5 @ mast_1.wall=5;fclsk:layout=2410000,0,-56,40.2,2591,530,820,4874.6;cyz8d:layout=1370000,0,0.8,6.2,2680,530,820,4874.6;h55p5:layout=119000,0,0.1,0,4740,530,820,4874.6;88rj9:layout=379000,0,-250,0,2912.5,530,820,4874.6;3e094:layout=292000,0,-14,20,5152.5,530,820,4874.6;6xrmf:layout=493000,129.3,-5,24.1,5314,530,820,4874.6;making=c1yjf4;weighed=yenqkh,qhhciq 1n8ytti,qhhciq 1j8hlb3,qhhciq 6vf7q5,3xya6z;#=21uy48",
+  "touches": "0=1;0:153p1=1;0:w3n83=1;1=1;1:153p1=1;1:w3n83=1;2=1;2:153p1=1;2:so56d=1;3=1;3:153p1=1;4=1;4:fclsk=1;4:cyz8d=1;4:h55p5=1;5=1;5:fclsk=1;5:cyz8d=1;6=1;6:fclsk=1;6:cyz8d=1;7=1;7:fclsk=1;7:88rj9=1",
+  "strength": "formed=weld;settings=1o5yncp;layers=;figures=3445828136;yield=250",
+  "answer": "source=d23woqu2166136261;axis=z;solid=1517416266;strength=2546090220;up=[0,0,1];asked=3709084879;seconds=79",
+  "edges": "195mc7f=x 122.18~122.18 -172.8~172.8 middle max:172.8 min0:80,y 122.18~122.18 -172.8~172.8 near min1:120 max2:130,z 4700~4700 0~4820 near min3:4700 min3:4700|hose_eye flat [-1,0,0] from [80,170.13,4700] to [80,260,4716] 0t7z-lpm3-100-@lzzy|hose_eye flat [0,-1,0] from [144.72,120,4700] to [160,120,4716] 0t7z-lpm3-100-@5d0c|hose_eye convex [0,0,1] from [160,120,4700] to [170,130,4716] 0t7z-rmna-157-xe6x-1idz-@dqwl|hose_eye flat [0,0,-1] from [80,120,4700] to [170,270,4700] 0t7z-lpm3-77-@oemc;j7c2m6=x -122.19~-122.19 -172.8~172.8 near min:-172.8 max:172.8,y -122.18~-122.18 -172.8~172.8 near min:-172.8 max:172.8,z 3330~3330 0~4820 near min0:2900 min1:4200|base_tube convex [0,0,1] from [-177.8,-177.8,2900] to [177.79,177.8,4580] 0t7z-bt4j-313-8pbx-@i3kt|brackets flat [0,0,-1] from [80,117,4200] to [170,209,4200] 0t7z-bt4j-84-hfjc-@ri0v;1uuczqd=x -125.7~-125.7 -177.8~177.79 median min0:-172.8 max:177.79,y -125.7~-125.7 -177.8~177.8 median min0:-172.8 max:177.8,z 3300~3300 2900~4580 near min:2900 min1:4200|air_bore hole [0,0,-1] from [-172.8,-172.8,0] to [172.8,172.8,4820] 0t7z-lpm3-314-@xue3|brackets flat [0,0,-1] from [80,117,4200] to [170,209,4200] 0t7z-bt4j-84-hfjc-@ri0v"
+ },
+ "partBox": [
+  [-300,-315,-55],
+  [230,505,4820]
+ ],
+ "partUp": [0,0,1],
+ "down": [0.0616,0.0616,-0.9962],
+ "clamps": [
+  {
+   "name": "Hinge right",
+   "faces": [
+    "pin_bores hole [-1,0,0] from [112,-285.25,-25.25] to [144,-234.75,25.25] 0t7z-6prf-199-va2d-q8mx-@bm6r"
+   ]
+  },
+  {
+   "name": "Hinge left",
+   "faces": [
+    "pin_bores hole [-1,0,0] from [-144,-285.25,-25.25] to [-112,-234.75,25.25] 0t7z-k4dz-199-va2d-q8mx-@bm6r"
+   ]
+  },
+  {
+   "name": "Lock pin",
+   "faces": [
+    "pin_bores hole [-1,0,0] from [-16,269.75,4.75] to [16,300.25,35.25] 0t7z-ci5n-314-va2d-va2d-@wfx5"
+   ]
+  },
+  {
+   "name": "Heel seat",
+   "faces": [
+    "heel_flange flat [0,0,-1] from [-226.66,-229.99,0] to [230,229.99,0] 0t7z-lpm3-34-@ynn5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Upper guide pad",
+   "faces": [
+    "air_bore hole [0,0,-1] from [-172.8,-172.8,0] to [172.8,172.8,4820] 0t7z-lpm3-314-@xue3"
+   ],
+   "spot": ["122.18 mm","122.18 mm","4700 mm"],
+   "force": ["2700 N","2700 N",0],
+   "supports": false
+  },
+  {
+   "name": "Lower guide pad",
+   "faces": [
+    "air_bore hole [0,0,-1] from [-172.8,-172.8,0] to [172.8,172.8,4820] 0t7z-lpm3-314-@xue3"
+   ],
+   "spot": ["-122.19 mm","-122.18 mm","3330 mm"],
+   "force": ["-2100 N","-2100 N",0],
+   "supports": false
+  },
+  {
+   "name": "Wind on this stage",
+   "faces": [
+    "base_tube convex [0,0,1] from [-177.8,-177.8,2900] to [177.79,177.8,4580] 0t7z-bt4j-313-8pbx-@i3kt"
+   ],
+   "spot": ["-125.7 mm","-125.7 mm","3300 mm"],
+   "force": ["250 N","250 N",0],
+   "supports": false
+  },
+  {
+   "name": "Telescope ram",
+   "faces": [
+    "ram_bore hole [0,0,-1] from [-295.5,-45.5,1000] to [-204.5,45.5,1160] 0t7z-k4dz-314-n8fj-n8fj-@23rx"
+   ],
+   "force": [0,0,"-10000 N"],
+   "supports": false
+  }
+ ]
+}

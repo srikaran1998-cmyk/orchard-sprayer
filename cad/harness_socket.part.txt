@@ -1,0 +1,13 @@
+partdown 3
+part "Harness socket" {
+  material "Zinc alloy" (density: 2500 kg/m3)
+  color "#5b6166"
+  bought
+  designation "Latching socket with a screw cap, IP69K, corrosion resistant shell, for the portable control box. Unplugging it cuts the valve supply"
+
+  sketch b on xy(577.2 mm) { r = rect(70 mm, 60 mm, center: [-200 mm, -4530 mm], corner: 6 mm) }
+  base = extrude(b, 60 mm)
+  sketch c on xz(4555 mm) { r = circle(d: 50 mm, center: [-200 mm, 607 mm]) }
+  socket = extrude(c, 32 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

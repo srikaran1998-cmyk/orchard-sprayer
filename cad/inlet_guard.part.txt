@@ -1,0 +1,18 @@
+partdown 3
+part "Blower inlet cone and guard" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#e39a24"
+  made by spin then weld then coat
+
+  // Bell mouth leads the air in without a sharp lip
+  sketch half on xz { h = polygon([[0, 200 mm], [0, 250 mm], [4 mm, 250 mm], [4 mm, 204 mm], [60 mm, 208 mm], [130 mm, 236 mm], [172 mm, 272 mm], [184 mm, 272 mm], [184 mm, 268 mm], [175 mm, 268 mm], [133 mm, 232 mm], [61 mm, 204 mm]]) }
+  cone = revolve(half, axis: x)
+  // Mesh keeps hands, sleeves and leaves out of the impeller
+  sketch mesh_plan on yz(180 mm) {
+    disc = circle(d: 540 mm)
+    holes = repeat(circle(d: 24 mm), at: spread(circle(d: 540 mm), step: 28 mm, margin: 18 mm, stagger: true))
+    outline = disc - holes
+  }
+  mesh = extrude(mesh_plan, 4 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

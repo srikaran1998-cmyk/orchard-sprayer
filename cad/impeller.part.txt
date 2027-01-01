@@ -1,0 +1,19 @@
+partdown 3
+part "Blower impeller" {
+  material "S355 steel sheet" (density: 7850 kg/m3)
+  color "#c9a13a"
+  bought
+  designation ""
+
+  sketch back on yz(-120 mm) { c = circle(d: 600 mm) }
+  back_plate = extrude(back, 5 mm)
+  sketch front on yz(75 mm) { c = circle(d: 600 mm) - circle(d: 400 mm) }
+  shroud = extrude(front, 4 mm)
+  sketch blades on yz(-116 mm) { b = spin(stroke([[190 mm, 0], [235 mm, -70 mm], [262 mm, -140 mm]], width: 5 mm), count: 10) }
+  vanes = extrude(blades, 192 mm)
+  sketch hub_plan on yz(-120 mm) { c = circle(d: 110 mm) }
+  hub = extrude(hub_plan, 70 mm)
+  sketch sh on yz(-231 mm) { c = circle(d: 45 mm) }
+  shaft = extrude(sh, 118 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

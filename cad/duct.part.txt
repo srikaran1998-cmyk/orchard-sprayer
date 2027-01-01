@@ -1,0 +1,29 @@
+partdown 3
+part "Air duct and rotary joint" {
+  material "S275 steel sheet" (density: 7850 kg/m3)
+  color "#4a4e52"
+  made by laser then "plate rolling" then weld then coat
+
+  param bend_r = 180 mm in 180..260 mm "Bend radius"
+  frame mouth = place(origin: [230 mm, 2100 mm, 1100 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame throat = place(origin: [230 mm, 2210 mm, 1100 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame collar_at = place(origin: [230 mm, 2190 mm, 1100 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // Square blower outlet blends into the round duct
+  sketch square_plan on mouth { s = rect(300 mm, 300 mm, corner: 6 mm) }
+  sketch round_plan on throat { s = circle(d: 355.6 mm) }
+  transition = loft([square_plan, round_plan])
+  sketch square_in on mouth { s = rect(292 mm, 292 mm, corner: 4 mm) }
+  sketch round_in on throat { s = circle(d: 347.6 mm) }
+  inside = cut(loft: [square_in, round_in])
+  // Bolted flange joins the transition to the round run
+  sketch flange_plan on collar_at { s = circle(d: 372 mm) - circle(d: 351 mm) }
+  flange = extrude(flange_plan, 20 mm)
+  // Runs level, just above the bottom of the rails, to a bend under the slew ring
+  run = tube(along: [[230 mm, 2210 mm, 1100 mm], [230 mm, 2500 mm, 1100 mm], [-200 mm, 3150 mm, 1100 mm], [-200 mm, 3150 mm, 1290 mm]], d: 355.6 mm, wall: 4 mm, bend: bend_r)
+  // Rotary joint: the turning pedestal tail runs inside this fixed sleeve
+  sketch step_plan on xy(1300 mm) { s = circle(d: 384 mm, center: [-200 mm, 3150 mm]) - circle(d: 350 mm, center: [-200 mm, 3150 mm]) }
+  step = extrude(step_plan, 15 mm)
+  sketch sleeve_plan on xy(1300 mm) { s = circle(d: 384 mm, center: [-200 mm, 3150 mm]) - circle(d: 367 mm, center: [-200 mm, 3150 mm]) }
+  sleeve = extrude(sleeve_plan, 145 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

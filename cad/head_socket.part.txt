@@ -1,0 +1,26 @@
+partdown 3
+part "Head ball socket" {
+  material "304 stainless"
+  color "#a5763c"
+  made by spin then weld then machine then coat
+
+  // Fixed half of the ball joint: the air turns inside a sphere, so tilting does not pinch it
+  sketch neck_plan on xy(-280 mm) { c = circle(d: 285 mm) - circle(d: 273.6 mm) }
+  neck = extrude(neck_plan, 103 mm)
+  sketch shell_half on xz { s = path([134 mm, -182 mm], line([140.7 mm, -182 mm]), arc([225.8 mm, 43.9 mm], through: [214.7 mm, -82.4 mm]), line([221.9 mm, 43.1 mm]), arc([134 mm, -182 mm], through: [211 mm, -81 mm])) }
+  shell_ball = revolve(shell_half, axis: y)
+  // Trunnions carry the tilting half
+  sketch stub_plan on yz(222 mm) { c = circle(d: 30 mm) }
+  stub = extrude(stub_plan, 56 mm)
+  stubs = mirror(stub, across: yz)
+  // Quadrant with pin holes: the head angle is set by hand on the ground and pinned, with no drive above the base
+  // why: he wants nothing electrical or hydraulic up the mast, and a fixed angle saves the drive, its hose and its weight
+  sketch arm_plan on xz { a = polygon([[-138 mm, -270 mm], [-138 mm, -210 mm], [-296 mm, -120 mm], [-296 mm, 55 mm], [-306 mm, 55 mm], [-306 mm, -135 mm], [-180 mm, -270 mm]]) }
+  arm = extrude(arm_plan, 60 mm, both: true)
+  // The pin that holds the head angle goes through this arm and the quadrant on the head
+  sketch eye_plan on xy(-262 mm) { e = rect(120 mm, 40 mm, center: [110 mm, 150 mm]) + rect(90 mm, 120 mm, center: [125 mm, 210 mm], corner: 10 mm) - circle(d: 28 mm, center: [108 mm, 245 mm]) - circle(d: 28 mm, center: [142 mm, 245 mm]) - circle(d: 278 mm) }
+  hose_eye = extrude(eye_plan, 14 mm)
+  frame foot = place(origin: [0, 0, -185 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame drive = place(origin: [-306.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Tank baffles" {
+  material "LLDPE" (density: 935 kg/m3)
+  color "#d9d3c0"
+  made by cnc_router then weld
+
+  param open_d = 82 mm in 60..86 mm "Baffle holes"
+  // The moulder welds these in before the lid end is closed, since they are wider than the filler
+  // Holes leave a bit under half open, so the liquid levels out but should not surge
+  sketch plan on xz(1250 mm) { p = rect(1820 mm, 540 mm, center: [0, 1456 mm], corner: 40 mm) - repeat(circle(d: open_d), at: grid(center: [0, 1456 mm], count: [16, 4], step: [112 mm, 124 mm])) }
+  front_baffle = extrude(plan, 10 mm)
+  rear_baffle = repeat(front_baffle, count: 2, by: [0, 700 mm, 0])
+  // Lengthways baffle stops the water running to one side on a slope
+  sketch long_plan on yz(-5 mm) { p = rect(1980 mm, 540 mm, center: [-1165 mm, 1456 mm], corner: 40 mm) - repeat(circle(d: open_d), at: grid(center: [-1165 mm, 1456 mm], count: [17, 4], step: [114 mm, 124 mm])) }
+  long_baffle = extrude(long_plan, 10 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

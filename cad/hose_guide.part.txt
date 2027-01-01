@@ -1,0 +1,16 @@
+partdown 3
+part "Hose guide rollers" {
+  material "304 stainless"
+  color "#c9ced2"
+  bought
+  designation "Pair of 24 mm acetal rollers on stainless pins in a small frame"
+
+  // Sits on the eye at the top of a mast tube, standing clear of the guide pads, ropes and telescope ram
+  sketch p on yz(82 mm) { r = rect(84 mm, 40 mm, center: [245 mm, 20.2 mm], corner: 5 mm) }
+  cheek_a = extrude(p, 5 mm)
+  cheek_b = repeat(cheek_a, count: 2, by: [81 mm, 0, 0])
+  sketch q on yz(86 mm) { r = circle(d: 24 mm, center: [221.5 mm, 22 mm]) + circle(d: 24 mm, center: [268.5 mm, 22 mm]) }
+  rollers = extrude(q, 78 mm)
+  color rollers "#e9ebe6"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Hose and cable reel" {
+  material "Painted steel" (density: 7850 kg/m3)
+  color "#3b6ea5"
+  bought
+  mass 34 kg
+  designation "Spring reel, 260 mm core, 12 m of 1/2 inch 40 bar hose, 40 bar swivel, no slip ring since nothing up there is electrical, 80 to 120 N pull to keep the hose taut"
+
+  // Keeps the hose just taut as the mast grows, so no liquid line runs in the air bore
+  sketch f on yz(48 mm) { c = circle(d: 420 mm) }
+  flange_a = extrude(f, 6 mm)
+  flange_b = repeat(flange_a, at: [[48 mm, 0, 0], [144 mm, 0, 0], [182 mm, 0, 0]])
+  sketch d on yz(50 mm) { c = circle(d: 380 mm) }
+  wound = extrude(d, 134 mm)
+  sketch m on yz(186 mm) { c = circle(d: 180 mm) }
+  spring_case = extrude(m, 45 mm)
+  sketch s on yz(20 mm) { c = circle(d: 30 mm) }
+  spindle = extrude(s, 30 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

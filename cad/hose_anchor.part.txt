@@ -1,0 +1,12 @@
+partdown 3
+part "Hose and cable anchor" {
+  material "304 stainless"
+  color "#c9ced2"
+  bought
+  designation "Clamp with a strain relief boot, for 22 mm hose"
+
+  // The only fixed point: everything below hangs from here and is kept tight by the reel
+  sketch p on xy(0.2 mm) { r = rect(80 mm, 50 mm, center: [125 mm, 245 mm], corner: 6 mm) - circle(d: 22 mm, center: [108 mm, 245 mm])  }
+  clamp = extrude(p, 30 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

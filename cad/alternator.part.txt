@@ -1,0 +1,22 @@
+partdown 3
+part "Alternator and belt" {
+  material "Aluminium and steel" (density: 4500 kg/m3)
+  color "#b9bfc4"
+  bought
+  mass 9 kg
+  designation "Small self exciting 12 V alternator, 35 A or more, sealed, with 200 mm and 56 mm pulleys and one belt, cut in speed to confirm"
+
+  // Driven off the lay shaft, so the battery charges whenever the PTO turns
+  sketch p on xz(1240 mm) { c = circle(d: 200 mm, center: [-120 mm, 900 mm]) - circle(d: 40.4 mm, center: [-120 mm, 900 mm]) }
+  big_pulley = extrude(p, 20 mm)
+  sketch q on xz(1240 mm) { c = circle(d: 56 mm, center: [130 mm, 995 mm]) }
+  small_pulley = extrude(q, 20 mm)
+  // rough: the belt is drawn as two straight runs
+  sketch belt on xz(1244 mm) { c = stroke([[-152 mm, 996 mm], [121 mm, 1024 mm]], width: 8 mm) + stroke([[-84 mm, 805 mm], [140 mm, 966 mm]], width: 8 mm) }
+  belts = extrude(belt, 12 mm)
+  sketch s on xz(1262 mm) { c = circle(d: 17 mm, center: [130 mm, 995 mm]) }
+  shaft = extrude(s, 70 mm)
+  sketch b on xz(1280 mm) { c = circle(d: 128 mm, center: [130 mm, 995 mm]) }
+  body = extrude(b, 140 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

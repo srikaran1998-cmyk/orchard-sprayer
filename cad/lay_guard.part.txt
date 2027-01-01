@@ -1,0 +1,21 @@
+partdown 3
+part "Lay shaft guard" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#e39a24"
+  bought
+  designation "102 mm HDPE shaft guard tube in five lengths, fixed so that it cannot turn"
+
+  // Covers the whole turning shaft between its bearings
+  sketch g on xz(2915 mm) { c = circle(d: 110 mm, center: [-120 mm, 900 mm]) - circle(d: 100 mm, center: [-120 mm, 900 mm]) }
+  guard = extrude(g, 4395 mm, down: true)
+  // Slots let the bearing hangers through the top of the guard
+  sketch slots on xy(1020 mm) { c = repeat(rect(16 mm, 60 mm), at: [[-120 mm, 880 mm], [-120 mm, -170 mm], [-120 mm, -1430 mm], [-120 mm, -2100 mm]]) }
+  hanger_slots = cut(slots, depth: 118 mm)
+  // Gap for the pump clutch
+  sketch gap2 on xy(1020 mm) { c = rect(130 mm, 120 mm, center: [-120 mm, 2170 mm]) }
+  clutch_gap = cut(gap2, depth: 240 mm)
+  // Gap where the alternator belt runs, closed in by its own guard
+  sketch gap on xy(1020 mm) { c = rect(130 mm, 56 mm, center: [-120 mm, -1250 mm]) }
+  belt_gap = cut(gap, depth: 240 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

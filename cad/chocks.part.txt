@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel chocks" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#e3c21f"
+  bought
+  designation "Pair of heavy duty wheel chocks for a 1460 mm tyre, stowed on the front deck"
+
+  // The trailer has no brakes, so these go in before it is unhitched or the mast is raised
+  sketch a on yz(-625 mm) { w = polygon([[-2940 mm, 1119 mm], [-2660 mm, 1119 mm], [-2660 mm, 1170 mm], [-2880 mm, 1330 mm], [-2940 mm, 1330 mm]], corner: 8 mm) + polygon([[-2660 mm, 1392 mm], [-2940 mm, 1392 mm], [-2940 mm, 1341 mm], [-2720 mm, 1181 mm], [-2660 mm, 1181 mm]], corner: 8 mm) }
+  pair = extrude(a, 160 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

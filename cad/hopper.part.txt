@@ -1,0 +1,21 @@
+partdown 3
+part "Induction hopper" {
+  material "LLDPE" (density: 935 kg/m3)
+  color "#ece7d8"
+  bought
+  designation "Induction hopper 30 L with lid, rinse nozzle and transfer probe"
+
+  // Lets the operator tip product in at waist height and rinse the container
+  sketch o1 on xy(1430 mm) { c = circle(d: 120 mm, center: [300 mm, -2650 mm]) }
+  sketch o2 on xy(1620 mm) { c = circle(d: 390 mm, center: [300 mm, -2650 mm]) }
+  cone = loft([o1, o2])
+  sketch r on xy(1619 mm) { c = circle(d: 390 mm, center: [300 mm, -2650 mm]) }
+  drum = extrude(r, 200 mm)
+  top_cut = shell(open: drum.top, wall: 6 mm)
+  sketch lid_plan on xy(1818 mm) { c = circle(d: 410 mm, center: [300 mm, -2650 mm]) }
+  lid = extrude(lid_plan, 20 mm)
+  outlet = tube(along: [[300 mm, -2650 mm, 1440 mm], [300 mm, -2650 mm, 1330 mm], [300 mm, -2420 mm, 1330 mm]], d: 50 mm, bend: 50 mm)
+  sketch legs_plan on xy(1119.5 mm) { c = repeat(circle(d: 30 mm), at: ring(center: [300 mm, -2650 mm], d: 372 mm, count: 3, start: 90 deg)) }
+  legs = extrude(legs_plan, 520 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

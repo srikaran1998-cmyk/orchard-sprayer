@@ -1,0 +1,21 @@
+partdown 3
+part "Hydraulic gear pump" {
+  material "Cast iron pump" (density: 7200 kg/m3)
+  color "#3f6f4f"
+  bought
+  // rough: mass estimated
+  mass 4.5 kg
+  designation "Hydrostar Group 1P 8052 gear pump, 15.73 cc per rev, 210 bar, SAE A 2 bolt, 24 L/min at 1620 rpm"
+
+  sketch f on yz(-240.5 mm) { c = circle(d: 82 mm, center: [1650 mm, 900 mm]) + slot(from: [1597 mm, 900 mm], to: [1703 mm, 900 mm], width: 40 mm) }
+  flange = extrude(f, 12 mm)
+  sketch b on yz(-343 mm) { c = rect(90 mm, 116 mm, center: [1650 mm, 900 mm], corner: 20 mm) }
+  body = extrude(b, 104 mm)
+  sketch p on xz(-1610 mm) { c = circle(d: 40 mm, center: [-300 mm, 900 mm]) }
+  inlet = extrude(p, 22 mm)
+  sketch q on xz(-1690 mm) { c = circle(d: 34 mm, center: [-300 mm, 900 mm]) }
+  outlet = extrude(q, 20 mm, down: true)
+  sketch n on yz(-250 mm) { c = move(ngon(6, across: 17 mm), by: [1597 mm, 900 mm]) + move(ngon(6, across: 17 mm), by: [1703 mm, 900 mm]) }
+  nuts = extrude(n, 12 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

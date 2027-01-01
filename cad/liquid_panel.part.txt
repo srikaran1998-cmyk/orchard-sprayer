@@ -1,0 +1,20 @@
+partdown 3
+part "Liquid control panel" {
+  material "304 stainless"
+  color "#c9ced2"
+  bought
+  mass 24 kg
+  designation "Panel with electric spray valve, regulator, 20 bar gauge the operator can read from the ground, relief valve that stays open to the tank whenever the pump turns, 100 mesh pressure filter, stainless and polypropylene fittings only"
+
+  sketch s on xy(1119.5 mm) { c = repeat(rect(40 mm, 40 mm), at: [[840 mm, 2490 mm], [840 mm, 2830 mm]]) }
+  posts = extrude(s, 700 mm)
+  sketch p on yz(815 mm) { c = rect(420 mm, 440 mm, center: [2660 mm, 1610 mm], corner: 12 mm) }
+  panel = extrude(p, 6 mm)
+  sketch f on xy(1430 mm) { c = circle(d: 100 mm, center: [900 mm, 2560 mm]) }
+  filter = extrude(f, 240 mm)
+  sketch g on yz(820 mm) { c = circle(d: 100 mm, center: [2750 mm, 1730 mm]) }
+  gauge = extrude(g, 45 mm)
+  sketch v on yz(820 mm) { c = rect(130 mm, 90 mm, center: [2750 mm, 1530 mm], corner: 10 mm) + rect(20 mm, 30 mm, center: [2590 mm, 1600 mm]) }
+  valve = extrude(v, 90 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

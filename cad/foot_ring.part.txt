@@ -1,0 +1,15 @@
+partdown 3
+part "Foot ball retaining ring" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#8b9196"
+  made by turn then drill then coat
+
+  let ring_points = ring(center: [0, 0], d: 84 mm, count: 6, start: 30 deg)
+  // Slips over the leg neck before the ball is welded on, then bolts down to hold the ball in its cup
+  sketch r on xy(0.3 mm) { c = circle(d: 104 mm) }
+  retainer = extrude(r, 13 mm)
+  sketch ball_plan on xz { half = path([0, -30.8 mm], arc([0, 30.8 mm], through: [30.8 mm, 0])) }
+  socket = cut(ball_plan, axis: y)
+  bolts = hole(retainer.top, at: ring_points, d: 9 mm)
+  frame cup_mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

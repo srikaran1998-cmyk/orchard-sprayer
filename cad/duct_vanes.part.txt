@@ -1,0 +1,14 @@
+partdown 3
+part "Turning vanes" {
+  material "S275 steel sheet" (density: 7850 kg/m3)
+  color "#c9a13a"
+  made by laser then bend then weld
+
+  // Two curved vanes turn the air up into the mast with less loss
+  let dx = -0.46437
+  let dy = 0.88555
+  frame bend_start = place(origin: [-200 mm - 230 mm * dx, 3150 mm - 230 mm * dy, 1100 mm], z: [dx, dy, 0], x: [-dy, dx, 0])
+  sketch vane_plan on bend_start { v = rect(280 mm, 3 mm, center: [0, 55 mm]) + rect(280 mm, 3 mm, center: [0, -60 mm]) + rect(3 mm, 118 mm, center: [0, -2.5 mm]) }
+  vanes = revolve(vane_plan, axis: x, at: 230 mm, angle: 88 deg)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

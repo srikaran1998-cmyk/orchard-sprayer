@@ -1,0 +1,17 @@
+partdown 3
+part "Trailer battery in a sealed box" {
+  material "Battery and stainless box" (density: 2000 kg/m3)
+  color "#8f969b"
+  bought
+  mass 26 kg
+  designation "12 V 65 Ah sealed AGM battery in a lidded stainless box, IP66, vented, with the main fuse and isolator inside"
+
+  // The trailer runs off its own battery, so it does not depend on any one tractor's wiring
+  sketch b on xy(1119 mm) { r = rect(230 mm, 300 mm, center: [-845 mm, 2650 mm], corner: 10 mm) }
+  box = extrude(b, 240 mm)
+  sketch l on xy(1358.5 mm) { r = rect(250 mm, 320 mm, center: [-845 mm, 2650 mm], corner: 12 mm) }
+  lid = extrude(l, 26 mm)
+  sketch v on yz(-730.5 mm) { r = circle(d: 26 mm, center: [2730 mm, 1200 mm]) + circle(d: 26 mm, center: [2670 mm, 1200 mm]) }
+  glands = extrude(v, 14 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

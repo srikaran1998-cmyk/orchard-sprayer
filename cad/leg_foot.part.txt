@@ -1,0 +1,23 @@
+partdown 3
+part "Outrigger foot" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#e39a24"
+  made by plasma then turn then weld then coat
+
+  param side = 700 mm in 450..800 mm "Foot side"
+  sketch plate_plan on xy(-55 mm) { p = rect(side, side, corner: 40 mm) }
+  plate = extrude(plate_plan, 14.5 mm)
+  // why: with only three supports the ground pressure is high, so the plate is wide and the ribs reach out further
+  // Ribs carry the load out to the edges
+  sketch rib_x_plan on xz { r = polygon([[-320 mm, -41 mm], [320 mm, -41 mm], [320 mm, -30 mm], [60 mm, -2 mm], [-60 mm, -2 mm], [-320 mm, -30 mm]]) }
+  rib_x = extrude(rib_x_plan, 10 mm, both: true)
+  sketch rib_y_plan on yz { r = polygon([[-320 mm, -41 mm], [320 mm, -41 mm], [320 mm, -30 mm], [60 mm, -2 mm], [-60 mm, -2 mm], [-320 mm, -30 mm]]) }
+  rib_y = extrude(rib_y_plan, 10 mm, both: true)
+  sketch cup_plan on xy(-41 mm) { cup = circle(d: 104 mm) }
+  cup = extrude(cup_plan, 41 mm)
+  // Socket holds the ball past its middle
+  sketch ball_plan on xz { half = path([0, -30.8 mm], arc([0, 30.8 mm], through: [30.8 mm, 0])) }
+  socket = cut(ball_plan, axis: y)
+  ring_holes = hole(cup.top, at: ring(center: [0, 0], d: 84 mm, count: 6, start: 30 deg), thread: "M8", depth: 24 mm)
+  frame cup_mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Strap mount for the control box" {
+  material "Webbing and rubber" (density: 1200 kg/m3)
+  color "#2d2e2f"
+  bought
+  designation "Rubber pad with two buckle straps: goes round a seat arm or a handrail in any tractor, nothing drilled"
+
+  sketch p on xy(-103 mm) { r = rect(300 mm, 220 mm, corner: 20 mm) }
+  pad = extrude(p, 10 mm)
+  sketch s on xy(-104 mm) { r = repeat(rect(4 mm, 38 mm), at: [[-120 mm, 0], [120 mm, 0]]) }
+  straps = extrude(s, 260 mm, down: true)
+  sketch k on xy(-240 mm) { r = repeat(rect(18 mm, 50 mm, corner: 4 mm), at: [[-120 mm, 0], [120 mm, 0]]) }
+  buckles = extrude(k, 44 mm)
+  color buckles "#b9bfc4"
+  frame seat = place(origin: [0, 0, -92.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

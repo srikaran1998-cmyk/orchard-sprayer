@@ -1,0 +1,19 @@
+partdown 3
+part "Hitch eye, height adjustable" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#5b6166"
+  made by plasma then drill then weld then coat
+  // Bolted on with four M20 x 90 grade 10.9 bolts and nyloc nuts
+
+  // Bolts to any two neighbouring rows of the drawbar plate, so one trailer suits several tractors
+  sketch f on xz(4830.3 mm) { p = rect(180 mm, 130 mm, center: [0, 510 mm], corner: 10 mm) }
+  flange = extrude(f, 25 mm)
+  sketch fh on xz(4856 mm) { p = repeat(circle(d: 21 mm), at: grid(center: [0, 510 mm], count: [2, 2], step: [120 mm, 60 mm])) }
+  flange_holes = cut(fh, depth: 28 mm)
+  sketch e on xy(490 mm) { p = circle(d: 130 mm, center: [0, -4990 mm]) + rect(90 mm, 135 mm, center: [0, -4922 mm]) - circle(d: 52 mm, center: [0, -4990 mm]) }
+  eye = extrude(e, 40 mm)
+  sketch g on yz(-8 mm) { p = polygon([[-4860 mm, 530 mm], [-4860 mm, 575 mm], [-4880 mm, 575 mm], [-4930 mm, 532 mm], [-4930 mm, 530 mm]]) }
+  rib = extrude(g, 16 mm)
+  ribs = mirror(rib, across: yz)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

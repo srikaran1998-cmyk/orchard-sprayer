@@ -1,0 +1,29 @@
+partdown 3
+part "Sliding leg" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#e39a24"
+  made by saw then turn then weld then coat
+
+  param stroke = 920 mm in 700..1000 mm "Leg stroke"
+  param wall = 8 mm in 5..12 mm "Leg wall"
+  // Square tube slides in the sleeve
+  sketch tube_plan on xy(500 mm) { t = rect(100 mm, 100 mm, corner: 8 mm) - rect(100 mm - 2 * wall, 100 mm - 2 * wall, corner: 2 mm) }
+  leg_tube = extrude(tube_plan, 1180 mm)
+  sketch foot_plate on xy(500 mm) { p = rect(100 mm, 100 mm, corner: 8 mm) }
+  end_plate = extrude(foot_plate, 20 mm)
+  // Hydraulic rod and piston push from inside, away from stones and dust
+  sketch rod_plan on xy(515 mm) { rod = circle(d: 32 mm) }
+  rod = extrude(rod_plan, 1140 mm)
+  sketch piston_plan on xy(1646 mm) { piston = circle(d: 49.6 mm) }
+  piston = extrude(piston_plan, 18 mm)
+  // Ball stud lets the foot follow the slope
+  sketch neck_plan on xy(500 mm) { neck = circle(d: 38 mm) }
+  neck = extrude(neck_plan, 30 mm, down: true)
+  sketch ball_plan on xz { half = path([0, 420 mm], arc([0, 480 mm], through: [30 mm, 450 mm])) }
+  ball = revolve(ball_plan, axis: y)
+  // Wear pads take up the gap in the sleeve
+  sketch pad_plan on xy(1600 mm) { pad = rect(107 mm, 107 mm, corner: 8 mm) - rect(99 mm, 99 mm, corner: 8 mm) }
+  wear_pad = extrude(pad_plan, 70 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame ball_mid = place(origin: [0, 0, 450 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

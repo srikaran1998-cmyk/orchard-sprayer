@@ -1,0 +1,26 @@
+partdown 3
+part "Pump and blower gearbox" {
+  material "Cast iron gearbox" (density: 7200 kg/m3)
+  color "#3b6ea5"
+  bought
+  mass 34 kg
+  designation "Custom PTO gearbox, 540 rpm in, two side outputs at 1620 rpm, 540 rpm through shaft, 15 kW, by a Coimbatore gearbox maker, to confirm"
+
+  sketch b on xy(810 mm) { c = rect(180 mm, 200 mm, center: [-120 mm, 1650 mm], corner: 24 mm) }
+  case = extrude(b, 190 mm)
+  soft = fillet(edges(case.top, case.sides), 14 mm)
+  sketch side on yz(-40 mm) { c = circle(d: 130 mm, center: [1650 mm, 900 mm]) }
+  side_boss = extrude(side, 24 mm)
+  sketch out on yz(-20 mm) { c = circle(d: 40 mm, center: [1650 mm, 900 mm]) }
+  side_shaft = extrude(out, 58 mm)
+  // SAE A face for the hydraulic pump
+  sketch sae on yz(-228 mm) { c = circle(d: 108 mm, center: [1650 mm, 900 mm]) + slot(from: [1597 mm, 900 mm], to: [1703 mm, 900 mm], width: 44 mm) }
+  pump_face = extrude(sae, 26 mm)
+  sketch thru on xz(-1790 mm) { c = circle(d: 35 mm, center: [-120 mm, 900 mm]) }
+  through_shaft = extrude(thru, 300 mm)
+  sketch front on xz(-1534 mm) { c = circle(d: 110 mm, center: [-120 mm, 900 mm]) }
+  front_cover = extrude(front, 20 mm, down: true)
+  sketch hang on xz(-1760 mm) { c = repeat(rect(12 mm, 40 mm), at: [[-196 mm, 995 mm], [-44 mm, 995 mm]]) }
+  hangers = extrude(hang, 220 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

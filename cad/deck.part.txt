@@ -1,0 +1,28 @@
+partdown 3
+part "Deck plate" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#6b7075"
+  made by plasma then coat
+  param thick = 3 mm in 3..6 mm "Chequer plate"
+  // One flat deck, open for the wheels, blower, duct, sump and slew ring
+  sketch plan on xy(1115 mm) {
+    whole = rect(1980 mm, 6600 mm, center: [0, 300 mm])
+    blower_gap = rect(414 mm, 1300 mm, center: [189 mm, 1610 mm])
+    duct_gap = stroke([[230 mm, 2100 mm], [230 mm, 2500 mm], [-200 mm, 3150 mm]], width: 440 mm)
+    slew_gap = circle(d: 1010 mm, center: [-200 mm, 3150 mm])
+    sump_gap = circle(d: 300 mm, center: [720 mm, -1700 mm])
+    tank_gap = rect(840 mm, 440 mm, center: [0, -1690 mm]) + rect(840 mm, 640 mm, center: [0, -810 mm]) + rect(330 mm, 640 mm, center: [750 mm, -810 mm]) + rect(330 mm, 640 mm, center: [-750 mm, -810 mm]) + rect(330 mm, 440 mm, center: [-750 mm, -1690 mm])
+    wheel_gap = rect(640 mm, 1580 mm, center: [890 mm, 950 mm]) + rect(640 mm, 1580 mm, center: [-890 mm, 950 mm])
+    stand_gap = rect(152 mm, 110 mm, center: [130 mm, -2950 mm])
+    leg_ears = repeat(circle(d: 190 mm), at: mirrored([[1040 mm, 3530 mm]], across: y))
+    riser_gap = circle(d: 60 mm, center: [-423 mm, 2590 mm])
+    outline = whole - tank_gap - riser_gap - blower_gap - duct_gap - slew_gap - sump_gap - leg_ears - wheel_gap - stand_gap
+  }
+  deck = extrude(plan, thick)
+  // Raised bars give grip underfoot
+  sketch grip_plan on deck.top {
+    bars = repeat(slot(from: [-12 mm, 0], to: [12 mm, 0], width: 6 mm), at: grid(center: [650 mm, -2600 mm], count: [4, 8], step: [70 mm, 80 mm]))
+  }
+  grip = extrude(grip_plan, 1.5 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

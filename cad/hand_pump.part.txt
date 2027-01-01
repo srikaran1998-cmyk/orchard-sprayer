@@ -1,0 +1,24 @@
+partdown 3
+part "Hand pump and lowering valve" {
+  material "Steel pump" (density: 6000 kg/m3)
+  color "#c33d2e"
+  bought
+  designation "Polyhydron HP series hand pump with manual lowering valve, model and pressure to confirm"
+
+  sketch b on xy(1119.5 mm) { c = rect(120 mm, 240 mm, center: [-760 mm, -2400 mm], corner: 10 mm) }
+  base = extrude(b, 14 mm)
+  sketch c on xy(1132 mm) { c = circle(d: 80 mm, center: [-760 mm, -2430 mm]) }
+  body = extrude(c, 210 mm)
+  handle = tube(along: [[-760 mm, -2430 mm, 1310 mm], [-760 mm, -2310 mm, 1390 mm], [-760 mm, -2310 mm, 1800 mm]], d: 26 mm, bend: 30 mm)
+  sketch k on yz(-830 mm) { c = circle(d: 70 mm, center: [-2430 mm, 1220 mm]) }
+  lowering_knob = extrude(k, 40 mm)
+  // Only for getting the mast down if the power fails: it is not a working control
+  sketch post on xy(1119.5 mm) { r = rect(30 mm, 8 mm, center: [-890 mm, -2530 mm]) }
+  sign_post = extrude(post, 330 mm)
+  sketch sign on xz(2534 mm) { r = rect(230 mm, 110 mm, center: [-840 mm, 1470 mm], corner: 8 mm) }
+  plate = extrude(sign, 3 mm)
+  color plate "#f2efe6"
+  sketch words on xz(2536.9 mm) { a = text("EMERGENCY", height: 24 mm, font: bold, at: [-840 mm, 1480 mm], align: center) + text("ONLY", height: 24 mm, font: bold, at: [-840 mm, 1440 mm], align: center) }
+  lettering = extrude(words, 1 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

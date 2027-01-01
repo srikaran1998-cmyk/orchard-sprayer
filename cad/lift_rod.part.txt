@@ -1,0 +1,16 @@
+partdown 3
+part "Lift ram rod" {
+  material "Chromed 4140 steel" (density: 7850 kg/m3)
+  color "#d5d9dc"
+  bought
+  designation ""
+
+  sketch p on xy(70 mm) { b = circle(d: 79.6 mm) }
+  piston = extrude(p, 45 mm)
+  sketch r on xy(110 mm) { b = circle(d: 50 mm) }
+  rod = extrude(r, 1043 mm)
+  sketch e on yz(-50 mm) { b = circle(d: 76 mm, center: [0, 1181 mm]) + rect(60 mm, 30 mm, center: [0, 1145 mm]) - circle(d: 40.5 mm, center: [0, 1181 mm]) }
+  eye = extrude(e, 100 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, 0, 1181 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

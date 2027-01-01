@@ -1,0 +1,14 @@
+partdown 3
+part "Lay shaft and bearings" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#8b9196"
+  made by saw then turn then weld then coat
+
+  sketch s on xz(2200 mm) { c = circle(d: 40 mm, center: [-120 mm, 900 mm]) - circle(d: 24 mm, center: [-120 mm, 900 mm]) }
+  shaft = extrude(s, 3680 mm, down: true)
+  // Bearing housings hang from the crossmembers, with the shaft lifted to pass over the axle beam
+  sketch b on xz(-900 mm) { c = circle(d: 90 mm, center: [-120 mm, 900 mm]) + rect(12 mm, 70 mm, center: [-120 mm, 975 mm]) + rect(80 mm, 12 mm, center: [-120 mm, 1009 mm]) - circle(d: 39 mm, center: [-120 mm, 900 mm]) }
+  bearing = extrude(b, 40 mm)
+  bearings = repeat(bearing, at: [[0, 880 mm, 0], [0, -170 mm, 0], [0, -1430 mm, 0], [0, -2100 mm, 0]])
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

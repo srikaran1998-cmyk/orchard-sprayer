@@ -1,0 +1,14 @@
+partdown 3
+part "Hose burst shut off" {
+  material "316 stainless"
+  color "#c33d2e"
+  bought
+  designation "Excess flow shut off valve 1/2 inch, 40 bar, closes above about 35 L/min, to confirm"
+
+  // At the foot of the mast, before the reel, so a burst hose should be cut off from the pump
+  sketch b on yz(-40 mm) { r = ngon(6, across: 46 mm) }
+  body = extrude(b, 59.5 mm)
+  sketch t on yz(-72 mm) { r = circle(d: 26 mm) }
+  tail = extrude(t, 32 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

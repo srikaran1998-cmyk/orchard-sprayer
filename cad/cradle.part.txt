@@ -1,0 +1,46 @@
+partdown 3
+part "Mast travel cradle" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by saw then plasma then weld then coat
+
+  // why: the tank fills the deck under the folded mast, so both legs stand forward of it and a
+  //      stepped spine reaches back over the tank's front lip
+  // why: the saddle lands on the 355.6 base tube, not on the nozzle head or the thin top stage
+  param beam_top = 1965 mm in 1850..2000 mm "Top of the spine"
+
+  // Front A frame, clear of the folded nozzle head
+  sketch front_legs on xz(2800 mm) {
+    legs = stroke([[-400 mm, 1120 mm], [-270 mm, beam_top]], width: 70 mm) + stroke([[0, 1120 mm], [-130 mm, beam_top]], width: 70 mm)
+    tie = rect(300 mm, 60 mm, center: [-200 mm, 1500 mm])
+    feet = rect(460 mm, 12 mm, center: [-200 mm, 1126 mm])
+    outline = legs + tie + feet
+  }
+  front_frame = extrude(front_legs, 12 mm)
+  // Rear A frame, just forward of the tank
+  sketch rear_legs on xz(2250 mm) {
+    legs = stroke([[-400 mm, 1120 mm], [-270 mm, beam_top]], width: 70 mm) + stroke([[0, 1120 mm], [-130 mm, beam_top]], width: 70 mm)
+    tie = rect(300 mm, 60 mm, center: [-200 mm, 1500 mm])
+    feet = rect(460 mm, 12 mm, center: [-200 mm, 1126 mm])
+    outline = legs + tie + feet
+  }
+  rear_frame = extrude(rear_legs, 12 mm)
+  // Deep spine where the deck below is clear
+  sketch spine_plan on yz(-280 mm) { s = rect(660 mm, 405 mm, center: [-2520 mm, beam_top - 202 mm], corner: 12 mm) - rect(636 mm, 381 mm, center: [-2520 mm, beam_top - 202 mm], corner: 6 mm) }
+  spine = extrude(spine_plan, 160 mm)
+  // Shallow nose over the tank's front lip
+  sketch nose_plan on yz(-280 mm) { s = rect(620 mm, 140 mm, center: [-1880 mm, beam_top - 70 mm], corner: 10 mm) - rect(596 mm, 116 mm, center: [-1880 mm, beam_top - 70 mm], corner: 5 mm) }
+  nose = extrude(nose_plan, 160 mm)
+  // why: the seat moved aft to y -1670..-1570, clear of the guide clamp that rings the tube
+  //      at y -1850..-1690, so the travel load lands on the plain 355.6 wall
+  sketch saddle_plan on xz(1570 mm) {
+    block = rect(390 mm, 180 mm, center: [-195 mm, 2090 mm], corner: 12 mm)
+    cup = circle(d: 400 mm, center: [-200 mm, 2301 mm])
+    lug = rect(18 mm, 420 mm, center: [20 mm, 2370 mm], corner: 6 mm)
+    outline = (block - cup) + lug
+  }
+  saddle = extrude(saddle_plan, 100 mm)
+  sketch pin_plan on xz(1570 mm) { c = circle(d: 30.5 mm, center: [20 mm, 2520 mm]) }
+  pin_hole = cut(pin_plan)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

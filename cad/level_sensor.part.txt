@@ -1,0 +1,14 @@
+partdown 3
+part "Bubble level" {
+  material "Acrylic and aluminium" (density: 1500 kg/m3)
+  color "#58b368"
+  bought
+  designation "Circular bubble level, 100 mm, with a 3 degree ring marked on it"
+
+  // Plain bubble on the frame: no tilt sensor and nothing to go wrong
+  sketch b on xy(1118.5 mm) { r = rect(130 mm, 130 mm, center: [-640 mm, 2620 mm], corner: 10 mm) }
+  base = extrude(b, 10 mm)
+  sketch d on xy(1128.5 mm) { r = circle(d: 100 mm, center: [-640 mm, 2620 mm]) }
+  dome = extrude(d, 22 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

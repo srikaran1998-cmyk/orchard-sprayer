@@ -1,0 +1,12 @@
+partdown 3
+part "Belt guard cover" {
+  material "S275 steel sheet" (density: 7850 kg/m3)
+  color "#e39a24"
+  made by laser then drill then coat
+
+  sketch cover_plan on yz(-12 mm) { s = slot(from: [1650 mm, 900 mm], to: [1650 mm, 1560 mm], width: 284 mm) - circle(d: 60 mm, center: [1650 mm, 900 mm]) }
+  cover = extrude(cover_plan, 3.6 mm)
+  sketch b on yz(-17 mm) { b = repeat(circle(d: 12 mm), at: [[1514 mm, 1000 mm], [1786 mm, 1000 mm], [1514 mm, 1230 mm], [1786 mm, 1230 mm], [1514 mm, 1480 mm], [1786 mm, 1480 mm], [1650 mm, 1696 mm]]) }
+  bolts = extrude(b, 6 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

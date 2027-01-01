@@ -1,0 +1,19 @@
+partdown 3
+part "Harness trunking and conduits" {
+  material "PVC conduit with cable" (density: 2200 kg/m3)
+  color "#8f969b"
+  bought
+  designation "42 x 46 cable trunk and 28 mm conduit, UV resistant"
+
+  // Main trunk runs inside the left rail, below the crossmembers, from the drawbar to the slew ring
+  sketch t on xz(2090 mm) { c = rect(42 mm, 46 mm, center: [-423 mm, 884 mm]) - rect(39 mm, 43 mm, center: [-423 mm, 884 mm]) }
+  trunk = extrude(t, 5620 mm, down: true)
+  // Cross conduit brings in the load switches of the two rear legs
+  cross_rear = tube(along: [[-950 mm, 3530 mm, 884 mm], [950 mm, 3530 mm, 884 mm]], d: 28 mm)
+  // This one climbs beside the front stand to its load switch
+  stand_conduit = tube(along: [[-290 mm, -2950 mm, 822 mm], [-290 mm, -2950 mm, 890 mm], [30 mm, -2950 mm, 890 mm], [30 mm, -3035 mm, 890 mm], [30 mm, -3035 mm, 1690 mm]], d: 24 mm, bend: 30 mm)
+  riser = tube(along: [[-423 mm, 2590 mm, 884 mm], [-423 mm, 2590 mm, 1140 mm]], d: 38 mm)
+  // One lead carries on down the drawbar to the socket for the portable control box
+  front = tube(along: [[-423 mm, -2070 mm, 884 mm], [-250 mm, -2400 mm, 900 mm], [-200 mm, -3100 mm, 860 mm], [-200 mm, -4100 mm, 720 mm], [-200 mm, -4505 mm, 660 mm]], d: 34 mm, bend: 40 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Bump stop" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2d2e2f"
+  bought
+  designation "Rubber bump stop 90 x 70 x 60 on a steel plate"
+
+  // Stops the axle before the springs can go solid
+  sketch p on yz(465 mm) { r = polygon([[555 mm, 914.5 mm], [645 mm, 914.5 mm], [630 mm, 851 mm], [570 mm, 851 mm]]) }
+  block = extrude(p, 60 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

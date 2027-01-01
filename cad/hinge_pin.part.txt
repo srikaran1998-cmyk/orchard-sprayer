@@ -1,0 +1,14 @@
+partdown 3
+part "Mast hinge pin" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#8b9196"
+  made by turn then drill then coat
+
+  sketch p on yz(-182 mm) { c = circle(d: 50 mm) }
+  shank = extrude(p, 364 mm)
+  sketch h on yz(182 mm) { c = circle(d: 72 mm) }
+  head = extrude(h, 10 mm)
+  sketch k on yz(-192 mm) { c = circle(d: 72 mm) }
+  keeper = extrude(k, 10 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

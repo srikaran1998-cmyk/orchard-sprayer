@@ -1,0 +1,40 @@
+partdown 3
+part "Tilting nozzle head" {
+  material "304 stainless"
+  color "#a5763c"
+  made by spin then weld then machine then coat
+
+  param outlet = 260 mm in 230..270 mm "Air outlet"
+  // Outer half of the ball joint, cut on a slant so it seals from upright to 48 degrees
+  sketch shell_half on xz { s = path([130.5 mm, 191.8 mm], line([132 mm, 194.4 mm]), arc([151 mm, -180.1 mm], through: [235 mm, 0]), line([149.1 mm, -177.7 mm]), arc([130.5 mm, 191.8 mm], through: [232 mm, 0])) }
+  shell_ball = revolve(shell_half, axis: y)
+  sketch slant_plan on yz { p = polygon([[-400 mm, 88 mm], [-234 mm, 16 mm], [172 mm, -160 mm], [400 mm, -259 mm], [400 mm, -500 mm], [-400 mm, -500 mm]]) }
+  slant = cut(slant_plan)
+  // One round outlet keeps the jet whole, which is what gives it reach
+  sketch spout_plan on xy(193 mm) { c = circle(d: outlet + 6 mm) - circle(d: outlet) }
+  spout = extrude(spout_plan, 145 mm)
+  sketch rim_plan on xy(328 mm) { c = circle(d: 336 mm) - circle(d: outlet) }
+  rim = extrude(rim_plan, 10 mm)
+  // Liquid ring main feeds the four nozzles from outside the air
+  ring_main = tube(along: spline([[154 mm, 0, 346 mm], [133.4 mm, 77 mm, 346 mm], [77 mm, 133.4 mm, 346 mm], [0, 154 mm, 346 mm], [-77 mm, 133.4 mm, 346 mm], [-133.4 mm, 77 mm, 346 mm], [-154 mm, 0, 346 mm], [-133.4 mm, -77 mm, 346 mm], [-77 mm, -133.4 mm, 346 mm], [0, -154 mm, 346 mm], [77 mm, -133.4 mm, 346 mm], [133.4 mm, -77 mm, 346 mm], [154 mm, 0, 346 mm]]), d: 20 mm)
+  sketch inlet_plan on xy(300 mm) { c = circle(d: 24 mm, center: [109 mm, 109 mm]) }
+  inlet_tail = extrude(inlet_plan, 40 mm)
+  sketch boss_plan on yz(230 mm) { c = circle(d: 64 mm) }
+  boss = extrude(boss_plan, 22 mm)
+  bosses = mirror(boss, across: yz)
+  sketch bore_plan on yz { c = circle(d: 30.6 mm) }
+  bores = cut(bore_plan)
+  // Lever plate on the actuator side
+  sketch lever_plan on yz(-262 mm) { c = circle(d: 90 mm) - circle(d: 31 mm) }
+  lever = extrude(lever_plan, 14 mm)
+  // Lugs clamp the lower skirt to the upper shell around the trunnions
+  sketch lug_plan on xy(-13 mm) { l = rect(50 mm, 34 mm, center: [0, 247 mm]) + rect(34 mm, 34 mm, center: [170 mm, 178 mm]) + rect(34 mm, 34 mm, center: [-170 mm, 178 mm]) - circle(d: 466 mm) }
+  lugs = extrude(lug_plan, 26 mm)
+  sketch lug_bolts on xy(-20 mm) { l = repeat(circle(d: 10 mm), at: [[12 mm, 250 mm], [-12 mm, 250 mm], [176 mm, 184 mm], [-176 mm, 184 mm]]) }
+  clamp_bolts = extrude(lug_bolts, 40 mm)
+  // why: a shell past its widest point cannot slide over the inner ball in one piece
+  param half: count = 1 in 0..1
+  joint_line = split(by: xy, half: half)
+  frame tilt = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame nozzle_seats = spin(place(origin: [154 mm, 0, 346 mm], z: [-0.5, 0, 0.866], x: [0.866, 0, 0.5]), count: 4, about: z)
+}

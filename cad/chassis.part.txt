@@ -1,0 +1,161 @@
+partdown 3
+part "Chassis and drawbar" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by saw then plasma then weld then coat
+
+  param frame_top = 1115 mm in 1000..1200 mm "Frame top above ground"
+  param rail_x = 500 mm in 400..550 mm "Rail centre from middle"
+  param rail_wall = 6 mm in 5..10 mm "Rail wall"
+  param axle_y = 1200 mm in 300..1400 mm "Axle position"
+  param leg_beam_wall = 8 mm in 6..10 mm "Outrigger beam wall"
+
+  let box = formula(w, h, t, is: rect(w, h) - rect(w - 2 * t, h - 2 * t))
+
+  // Two long rails carry everything between the drawbar and the slew ring
+  sketch rail_plan on xz(-3600 mm) {
+    one = move(box(100 mm, 200 mm, rail_wall), by: [rail_x, frame_top - 100 mm])
+    both = one + mirror(one, across: y)
+  }
+  rails = extrude(rail_plan, 6600 mm)
+
+  // Twin beams behind the two rear legs take their bending straight across the frame
+  // why: one beam alone came close to yield with two diagonal legs carrying everything
+  sketch leg_beam_plan on yz(-985 mm) {
+    rear_beam = move(box(100 mm, 200 mm, leg_beam_wall), by: [3481 mm, frame_top - 100 mm]) + move(box(100 mm, 200 mm, leg_beam_wall), by: [3579 mm, frame_top - 100 mm])
+  }
+  leg_beams = extrude(leg_beam_plan, 1970 mm)
+
+  // Lighter crossmembers hold the deck
+  sketch cross_plan on yz(-985 mm) {
+    c1 = move(box(100 mm, 80 mm, 4 mm), by: [-2100 mm, frame_top - 50 mm])
+    c2 = move(box(100 mm, 80 mm, 4 mm), by: [-1430 mm, frame_top - 50 mm])
+    c3 = move(box(100 mm, 80 mm, 4 mm), by: [-200 mm, frame_top - 50 mm])
+    c4 = move(box(100 mm, 80 mm, 4 mm), by: [2480 mm, frame_top - 50 mm])
+  }
+  crossmembers = extrude(cross_plan, 1970 mm)
+  // Deep front beam takes the front stand, with a light edge rail out to the deck corners
+  sketch stand_beam_plan on yz(-455 mm) { p = move(box(100 mm, 200 mm, 8 mm), by: [-2950 mm, frame_top - 100 mm]) }
+  stand_beam = extrude(stand_beam_plan, 910 mm)
+  sketch front_edge_plan on yz(-985 mm) { p = move(box(40 mm, 80 mm, 3.2 mm), by: [-2980 mm, frame_top - 40 mm]) }
+  front_edge = extrude(front_edge_plan, 1970 mm)
+  // Short one between the wheels
+  sketch mid_plan on yz(-455 mm) { c5 = move(box(100 mm, 80 mm, 4 mm), by: [850 mm, frame_top - 50 mm]) }
+  mid_crossmember = extrude(mid_plan, 910 mm)
+
+  // Edge rails stiffen the deck sides, broken for the wheels
+  sketch edge_front on xz(150 mm) {
+    e = move(box(40 mm, 80 mm, 3.2 mm), by: [965 mm, frame_top - 40 mm])
+    both = e + mirror(e, across: y)
+  }
+  front_edges = extrude(edge_front, 2850 mm)
+  sketch edge_rear on xz(-3570 mm) {
+    e = move(box(40 mm, 80 mm, 3.2 mm), by: [965 mm, frame_top - 40 mm])
+    both = e + mirror(e, across: y)
+  }
+  rear_edges = extrude(edge_rear, 1770 mm)
+  // Short ties close the edge rails beside the wheels
+  sketch tie_plan on yz(1800 mm) { t1 = move(box(40 mm, 80 mm, 3.2 mm), by: [1325 mm, frame_top - 40 mm]) }
+  right_tie = extrude(tie_plan, 440 mm)
+  left_tie = mirror(right_tie, across: yz)
+
+  // Second bearer beside the air duct, so the slew ring sits on two rails
+  sketch slew_bearer_plan on xz(-3530 mm) { b = move(box(100 mm, 200 mm, 8 mm), by: [90 mm, frame_top - 100 mm]) }
+  slew_bearer = extrude(slew_bearer_plan, 380 mm)
+
+  // Short stool lifts the slew ring clear of the air duct below it
+  sketch stool_plan on xy(1119 mm) { s = (circle(d: 980 mm, center: [-200 mm, 3150 mm]) - circle(d: 940 mm, center: [-200 mm, 3150 mm])) }
+  slew_stool = extrude(stool_plan, 216 mm)
+  // Way in for the duct, which comes up inside the stool
+  sketch duct_way on xy(1339 mm) { s = stroke([[230 mm, 2500 mm], [-200 mm, 3150 mm]], width: 430 mm) }
+  duct_gap = cut(duct_way, depth: 220 mm)
+  // Cut away where the slew pinion comes up through it
+  sketch pinion_way on xy(1339 mm) { s = rect(260 mm, 700 mm, center: [166 mm, 3250 mm]) }
+  pinion_gap = cut(pinion_way, depth: 220 mm)
+  // Beam right in front of the slew ring, so the base plate is held up on both sides of its centre
+  // why: without it the plate spans unsupported and bends far too much as the mast lifts off its cradle
+  // why: fore and aft, because a beam across here would be straight in the duct's way
+  sketch slew_rail_plan on xz(-3600 mm) { b = move(box(80 mm, 200 mm, 8 mm), by: [-480 mm, frame_top - 100 mm]) }
+  slew_rail = extrude(slew_rail_plan, 900 mm)
+
+  // Cross bearers hang the gearbox and pumps under the deck
+  sketch hang_plan on yz(-455 mm) {
+    h1 = move(box(60 mm, 60 mm, 5 mm), by: [1580 mm, frame_top - 45 mm])
+    h2 = move(box(60 mm, 60 mm, 5 mm), by: [1720 mm, frame_top - 45 mm])
+    h3 = move(box(60 mm, 60 mm, 5 mm), by: [1980 mm, frame_top - 45 mm])
+  }
+  hang_bearers = extrude(hang_plan, 432 mm)
+
+  // Two bearers carry the blower feet
+  sketch blower_bearer_plan on yz(-30 mm) {
+    b1 = move(box(50 mm, 50 mm, 4 mm), by: [975 mm, frame_top - 25 mm])
+    b2 = move(box(50 mm, 50 mm, 4 mm), by: [1800 mm, frame_top - 25 mm])
+  }
+  blower_bearers = extrude(blower_bearer_plan, 490 mm)
+
+  // V drawbar drops to tractor drawbar height
+  sketch bar_back on xz(2100 mm) {
+    r = move(box(100 mm, 100 mm, 8 mm), by: [rail_x, 868 mm])
+  }
+  sketch bar_front on xz(4780 mm) {
+    r = move(box(100 mm, 100 mm, 8 mm), by: [62 mm, 520 mm])
+  }
+  right_bar = loft([bar_back, bar_front])
+  left_bar = mirror(right_bar, across: yz)
+  // Webs join the drawbar to the rails where it starts to drop away
+  sketch web_plan on yz(454 mm) { web = polygon([[-2500 mm, 930 mm], [-2150 mm, 930 mm], [-2150 mm, 870 mm], [-2500 mm, 820 mm]]) }
+  right_web = extrude(web_plan, 8 mm)
+  left_web = mirror(right_web, across: yz)
+  // Posts pass the drawbar load up into the front beam
+  sketch post_plan on xy(790 mm) { p = move(box(80 mm, 80 mm, 5 mm), by: [361 mm, -2950 mm]) + move(box(80 mm, 80 mm, 5 mm), by: [-361 mm, -2950 mm]) }
+  drawbar_posts = extrude(post_plan, 126 mm)
+  // Nose plates tie the two bars to the upright hitch plate
+  sketch nose_plan on xy(455 mm) { nose = polygon([[-125 mm, -4640 mm], [125 mm, -4640 mm], [110 mm, -4806 mm], [-110 mm, -4806 mm]]) }
+  nose_low = extrude(nose_plan, 16 mm)
+  sketch nose_high_plan on xy(565 mm) { nose = polygon([[-125 mm, -4640 mm], [125 mm, -4640 mm], [110 mm, -4806 mm], [-110 mm, -4806 mm]]) }
+  nose_high = extrude(nose_high_plan, 12 mm)
+  // The hitch eye bolts on at any of four heights, 390 to 570, so it suits different tractors
+  sketch hitch_plan on xz(4805 mm) { p = rect(220 mm, 320 mm, center: [0, 480 mm], corner: 12 mm) }
+  hitch_plate = extrude(hitch_plan, 20 mm)
+  sketch hitch_holes on xz(4826 mm) { p = repeat(circle(d: 21 mm), at: grid(center: [0, 480 mm], count: [2, 5], step: [120 mm, 60 mm])) }
+  plate_holes = cut(hitch_holes, depth: 27 mm)
+
+  // Gusset boxes at the two rear corners, deeper than the frame for a long pivot pin
+  sketch corner_side on xz(-3580 mm) { plate = polygon([[560 mm, 925 mm], [990 mm, 925 mm], [1010 mm, 925 mm], [1010 mm, 690 mm], [930 mm, 690 mm]]) }
+  corner_web_a = extrude(corner_side, 10 mm)
+  sketch corner_side_b on xz(-3492 mm) { plate = polygon([[560 mm, 925 mm], [990 mm, 925 mm], [1010 mm, 925 mm], [1010 mm, 690 mm], [930 mm, 690 mm]]) }
+  corner_web_b = extrude(corner_side_b, 10 mm)
+  sketch corner_back on yz(985 mm) { plate = rect(200 mm, 445 mm, center: [3530 mm, 902 mm]) }
+  corner_plate = extrude(corner_back, 20 mm)
+  let ear = formula(is: slot(from: [1000 mm, 3530 mm], to: [1065 mm, 3530 mm], width: 120 mm) - circle(d: 51 mm, center: [1065 mm, 3530 mm]))
+  sketch ear_top on xy(1090 mm) { e = circle(d: 330 mm, center: [1065 mm, 3530 mm]) & rect(240 mm, 340 mm, center: [1115 mm, 3530 mm]) - circle(d: 51 mm, center: [1065 mm, 3530 mm]) - repeat(circle(d: 29 mm), at: [[1195 mm, 3530 mm], [1065 mm, 3400 mm]]) }
+  upper_ear = extrude(ear_top, 25 mm)
+  sketch ear_low on xy(690 mm) { e = ear() & rect(300 mm, 200 mm, center: [1155 mm, 3530 mm]) }
+  lower_ear = extrude(ear_low, 25 mm)
+  corners_left = mirror(corner_web_a + corner_web_b + corner_plate + upper_ear + lower_ear, across: yz)
+
+  // Corner gussets stiffen the ladder frame where the crossmembers meet the rails
+  sketch gusset_plan on xy(1016 mm) { g = repeat(polygon([[0, 0], [-90 mm, 0], [0, 90 mm]]), at: [[452 mm, -2902 mm], [452 mm, -2052 mm], [452 mm, -1382 mm], [452 mm, -152 mm]]) + repeat(polygon([[0, 0], [90 mm, 0], [0, 90 mm]]), at: [[-452 mm, -2902 mm], [-452 mm, -2052 mm], [-452 mm, -1382 mm], [-452 mm, -152 mm]]) }
+  corner_gussets = extrude(gusset_plan, 8 mm)
+  // The drive shaft passes through the front beam
+  sketch shaft_way on xz(3100 mm) { c = circle(d: 128 mm, center: [-120 mm, 900 mm]) }
+  shaft_hole = cut(shaft_way, depth: 400 mm)
+  // Spring hangers bolt to the inner face of each rail, with the eyes up inside the rail
+  // why: the wheels are tractor sized now, so the springs sit high and nothing hangs below the rails
+  sketch hanger_plan on yz(462 mm) {
+    f = polygon([[axle_y - 540 mm, 1115 mm], [axle_y - 360 mm, 1115 mm], [axle_y - 410 mm, 935 mm], [axle_y - 490 mm, 935 mm]], corner: 8 mm)
+    r = polygon([[axle_y + 540 mm, 1115 mm], [axle_y + 360 mm, 1115 mm], [axle_y + 410 mm, 935 mm], [axle_y + 490 mm, 935 mm]], corner: 8 mm)
+  }
+  hangers = extrude(hanger_plan, 10 mm)
+  outer_hangers = repeat(hangers, count: 2, by: [66 mm, 0, 0])
+  left_hangers = mirror(hangers + outer_hangers, across: yz)
+
+  // Holes for the slew base bolts
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pinion_axis = place(origin: [166 mm, 3150 mm, 220 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame slew_deck = place(origin: [0, 0, 220 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame slew_axis = place(origin: [-200 mm, 3150 mm, 220 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rr = place(origin: [1065 mm, 3530 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wm = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame rl = place(origin: [-1065 mm, 3530 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Axle, unbraked" {
+  material "Steel axle set" (density: 7850 kg/m3)
+  color "#3f4347"
+  bought
+  // rough: solid bar counted at 123 kg per metre, with hubs estimated
+  mass 290 kg
+  designation "Trailer axle, 125 mm square bar, 1800 mm track, 10 stud hubs on 236 mm, 8 t rating to confirm. No brakes, but with drilled flanges so drum brakes can be bolted on later"
+
+  param y0 = 1200 mm in 300..1400 mm "Axle position"
+  sketch beam_plan on yz(-600 mm) { b = rect(125 mm, 125 mm, center: [y0, 730 mm], corner: 6 mm) }
+  beam = extrude(beam_plan, 1200 mm)
+  // Flange drilled for a brake back plate, so drums can be added without a new axle
+  sketch flange_b on yz(585 mm) { d = rect(200 mm, 200 mm, center: [y0, 730 mm], corner: 20 mm) - move(spin(circle(d: 17 mm, center: [118 mm, 0]), count: 4), by: [y0, 730 mm]) }
+  brake_flange = extrude(flange_b, 15 mm)
+  sketch spindle_plan on yz(595 mm) { d = circle(d: 110 mm, center: [y0, 730 mm]) }
+  spindle = extrude(spindle_plan, 130 mm)
+  sketch hub_plan on yz(720 mm) { d = circle(d: 174 mm, center: [y0, 730 mm]) }
+  hub = extrude(hub_plan, 260 mm)
+  // The wheel clamps to this face
+  sketch flange_plan on yz(868 mm) { d = circle(d: 286 mm, center: [y0, 730 mm]) - move(spin(circle(d: 20.6 mm, center: [118 mm, 0]), count: 10), by: [y0, 730 mm]) }
+  flange = extrude(flange_plan, 22 mm)
+  sketch cap_plan on yz(978 mm) { d = circle(d: 120 mm, center: [y0, 730 mm]) }
+  hub_cap = extrude(cap_plan, 34 mm)
+  cap_edge = chamfer(edges(hub_cap.end), 10 mm)
+  other = mirror(brake_flange + spindle + hub + flange + hub_cap + cap_edge, across: yz)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

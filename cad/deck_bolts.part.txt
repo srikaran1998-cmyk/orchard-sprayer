@@ -1,0 +1,12 @@
+partdown 3
+part "Deck bolts" {
+  material "8.8 zinc plated steel" (density: 7850 kg/m3)
+  color "#b9bfc4"
+  bought
+  designation "M12 x 35 button head 8.8 bolts with nyloc nuts, for the deck, 43 off"
+
+  // Heads along the rails and crossmembers, clear of everything that stands on the deck
+  sketch h on xy(1118.1 mm) { b = repeat(circle(d: 22 mm), at: [[975 mm, -2750 mm], [975 mm, -2400 mm], [975 mm, -2050 mm], [975 mm, -1700 mm], [975 mm, -900 mm], [975 mm, -600 mm], [975 mm, -220 mm], [-975 mm, -2750 mm], [-975 mm, -2400 mm], [-975 mm, -2050 mm], [-975 mm, -1700 mm], [-975 mm, -900 mm], [-975 mm, -600 mm], [-975 mm, -220 mm]]) + repeat(circle(d: 22 mm), at: row(from: [-975 mm, 1500 mm], to: [-975 mm, 3380 mm], count: 8)) + repeat(circle(d: 22 mm), at: row(from: [975 mm, 1500 mm], to: [975 mm, 3380 mm], count: 8)) + repeat(circle(d: 22 mm), at: row(from: [560 mm, 150 mm], to: [560 mm, 900 mm], count: 4)) + repeat(circle(d: 22 mm), at: row(from: [-480 mm, 150 mm], to: [-480 mm, 2300 mm], count: 9)) }
+  heads = extrude(h, 7 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

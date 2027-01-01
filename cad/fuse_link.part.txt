@@ -1,0 +1,18 @@
+partdown 3
+part "Alternator fused link" {
+  material "Glass filled nylon" (density: 1400 kg/m3)
+  color "#2b2d30"
+  bought
+  mass 180 g
+  designation "Sealed maxi fuse holder, 50 A fuse, IP67, bolted to the battery box lid, in the alternator output line before it enters the rail"
+
+  // why: the alternator feed runs inside a steel rail. Unfused, a chafed conductor there is a fire
+  //      with nothing to stop it. 50 A sits above the 35 A alternator and under the cable's rating.
+  sketch b on xy(1384.5 mm) { r = rect(96 mm, 62 mm, center: [-845 mm, 2560 mm], corner: 8 mm) }
+  body = extrude(b, 56 mm)
+  sketch c on xy(1440.5 mm) { r = rect(84 mm, 50 mm, center: [-845 mm, 2560 mm], corner: 6 mm) }
+  cover = extrude(c, 12 mm)
+  sketch g on yz(-800 mm) { r = circle(d: 22 mm, center: [2560 mm, 1412 mm]) }
+  gland = extrude(g, 16 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

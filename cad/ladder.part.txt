@@ -1,0 +1,21 @@
+partdown 3
+part "Access ladder" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#4a4e52"
+  made by saw then weld then coat
+
+  sketch side_plan on xz(2540 mm) { s = polygon([[992 mm, 1110 mm], [1024 mm, 1110 mm], [1194 mm, 330 mm], [1154 mm, 330 mm]]) }
+  side_a = extrude(side_plan, 8 mm)
+  side_b = repeat(side_a, count: 2, by: [0, -412 mm, 0])
+  sketch step_plan on xz(2540 mm) {
+    t0 = rect(170 mm, 30 mm, center: [1140 mm, 370 mm]) + rect(170 mm, 30 mm, center: [1090 mm, 620 mm]) + rect(150 mm, 30 mm, center: [1070 mm, 870 mm])
+    outline = t0 - rect(162 mm, 40 mm, center: [1140 mm, 361 mm]) - rect(162 mm, 40 mm, center: [1090 mm, 611 mm]) - rect(142 mm, 40 mm, center: [1070 mm, 861 mm]) }
+  steps = extrude(step_plan, 420 mm)
+  // Holes let mud fall through the treads
+  sketch hole_plan on xy(1000 mm) { h = repeat(circle(d: 22 mm), at: grid(center: [1095 mm, -2750 mm], count: [3, 9], step: [38 mm, 42 mm])) }
+  drain = cut(hole_plan)
+  // Grab rails rise from both stiles, leaving the way on to the deck clear
+  rail = tube(along: [[1008 mm, -2956 mm, 1095 mm], [1008 mm, -2956 mm, 2050 mm], [760 mm, -2956 mm, 2050 mm], [760 mm, -2956 mm, 1120 mm]], d: 34 mm, bend: 80 mm)
+  rail_b = repeat(rail, count: 2, by: [0, 412 mm, 0])
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

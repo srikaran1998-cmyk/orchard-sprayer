@@ -1,0 +1,15 @@
+partdown 3
+part "Tank drain valve" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#2f7f6e"
+  bought
+  designation "1 1/2 inch polypropylene ball valve"
+
+  sketch b on xy(960 mm) { c = circle(d: 64 mm, center: [720 mm, -1700 mm]) }
+  body = extrude(b, 69.5 mm)
+  sketch o on yz(720 mm) { c = circle(d: 48 mm, center: [-1700 mm, 985 mm]) }
+  outlet = extrude(o, 90 mm)
+  sketch h on xy(948 mm) { c = rect(24 mm, 130 mm, center: [720 mm, -1655 mm], corner: 6 mm) }
+  handle = extrude(h, 14 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

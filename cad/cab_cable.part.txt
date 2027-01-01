@@ -1,0 +1,11 @@
+partdown 3
+part "Control box cable" {
+  material "Cable" (density: 1800 kg/m3)
+  color "#e39a24"
+  bought
+  designation "8 m sealed cable with one latching plug, 12 core, pin count to confirm"
+
+  // rough: drawn short and direct, since the real cable hangs slack
+  cable = tube(along: [[390 mm, -5810 mm, 1690 mm], [330 mm, -5500 mm, 1450 mm], [-190 mm, -5150 mm, 1000 mm], [-200 mm, -4700 mm, 760 mm], [-200 mm, -4650 mm, 620 mm], [-200 mm, -4592 mm, 607 mm]], d: 14 mm, bend: 30 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

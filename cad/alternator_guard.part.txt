@@ -1,0 +1,24 @@
+partdown 3
+part "Alternator belt guard and bracket" {
+  material "Structural steel E250" (density: 7850 kg/m3, modulus: 210 GPa, yield: 250 MPa)
+  color "#e39a24"
+  made by laser then bend then weld then coat
+
+  // Side plates each side of the belt, closed round the rim by a wrapper, so nothing can reach the belt
+  sketch o on xz(1226 mm) { c = slot(from: [-120 mm, 900 mm], to: [130 mm, 995 mm], width: 228 mm) }
+  near_side = extrude(o, 4 mm)
+  sketch f on xz(1274 mm) { c = slot(from: [-120 mm, 900 mm], to: [130 mm, 995 mm], width: 228 mm) }
+  far_side = extrude(f, 4 mm)
+  sketch r on xz(1226 mm) { c = slot(from: [-120 mm, 900 mm], to: [130 mm, 995 mm], width: 228 mm) - slot(from: [-120 mm, 900 mm], to: [130 mm, 995 mm], width: 220 mm) }
+  wrapper = extrude(r, 48 mm)
+  sketch h on xz { c = circle(d: 112 mm, center: [-120 mm, 900 mm]) }
+  shaft_way = cut(h)
+  sketch a on xz(1200 mm) { c = circle(d: 24 mm, center: [130 mm, 995 mm]) }
+  drive_way = cut(a, depth: 100 mm)
+  sketch a2 on xz(1300 mm) { c = circle(d: 24 mm, center: [130 mm, 995 mm]) }
+  drive_way_far = cut(a2, depth: 100 mm)
+  // Lug bolts the guard and the alternator up to the crossmember
+  sketch l on xz(1130 mm) { c = rect(100 mm, 120 mm, center: [130 mm, 1055 mm]) - circle(d: 128.6 mm, center: [130 mm, 995 mm]) }
+  lug = extrude(l, 12 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

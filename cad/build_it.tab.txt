@@ -1,0 +1,3574 @@
+{
+ "title": "Build it",
+ "about": "Cut list, bought parts and the order to put it together",
+ "show": "build",
+ "format": "4.163",
+ "inputs": [
+  "chassis.rail_x = 500 mm",
+  "chassis.frame_top = 1115 mm",
+  "chassis.axle_y = 450 mm",
+  "1000 mm <= leg_arm.reach <= 1300 mm",
+  "6000 mm <= mast_1.length <= 6200 mm",
+  "5 mm <= mast_1.wall <= 8 mm",
+  "mast_1.od = 355.6 mm",
+  "mast_2.od = 323.9 mm",
+  "mast_3.od = 273 mm"
+ ],
+ "before": [
+  {
+   "title": "Get the drawings checked first",
+   "note": "The mast could fall on someone if a weld, pin or tube is wrong.\nGive the qualified structural engineer the model and the stress tests before you order steel.\nAsk for the weld sizes, the weld tests and the test lift load.",
+   "do": "laptop"
+  },
+  {
+   "title": "Bought or bespoke: how this list works",
+   "note": "Bought: axle, wheels, gearbox, slew drive, rams, pumps, valves, impeller, sensors and controls. They are at the top of the list.\nBespoke: frame, legs, turntable, mast, ducts, guards, tank and head. Their steel starts with Bespoke stock.\nBuy first. Bought parts vary, so finish the steel to the real parts, not the other way round.",
+   "outsourced": true,
+   "do": "laptop"
+  },
+  {
+   "title": "Bought: axle, wheels and brakes",
+   "note": "Axle: Samrat Agro Industries, 125 mm bar, track up to 1,880 mm. Listed minimum is 50, so go through a dealer. Load rating, brakes and twin wheel fit: to confirm.\nTyre: BKT Agri Trailer 10.00-20, 1,080 mm across. Its load: to confirm.\nRims, springs and parking jack: to confirm.",
+   "outsourced": true,
+   "do": "laptop"
+  },
+  {
+   "title": "Bought: gearbox, PTO shaft and slew drive",
+   "note": "Gearbox: Sri Murugan Equipments and Iniyal Industries, both Coimbatore, make PTO gearboxes. A 1 to 3 step up with a through shaft: to confirm.\nSlew: drawn as a plain ring from SLSTM Bearings, Mumbai, SLS-112-20-0544-FC, 434 mm bore, plus a separate self locking worm drive. Its load rating: to confirm.\nOption: Fenghe, China, SE17 or SE21 slew drive, bore to confirm.\nPTO shaft with full guard: to confirm.",
+   "outsourced": true,
+   "do": "laptop"
+  },
+  {
+   "title": "Bought: rams, pump, valves and rope",
+   "note": "Rams: Shri Maaruthi Hydraulics, Peelamedu, Coimbatore. Made to order, 25 to 300 mm bore, up to 5,000 mm stroke. Get closed lengths and masses on a drawing.\nValves, hoses and fittings: Teutonic Hydraulics, Ganapathy Pudur, Coimbatore. Ratings: to confirm.\nRelief and unloading valve: Polyhydron PPRU 10, 315 bar.\nPump: Hydrostar 8052 from Khare Engineering, Miraj, 210 bar, on the 1,620 rpm output.\nRope: Usha Martin 6x36, 8 mm, 41 kN breaking load. Hand pump and holding valves: ratings to confirm.",
+   "outsourced": true,
+   "do": "laptop"
+  },
+  {
+   "title": "Bought: load pins and safety controls",
+   "note": "Load pin: Magtrol LB 214, 50 kN, 35 mm, IP66. The arm is drawn for it.\nController: HydraForce ECU range, Pune office. Model and stock: to confirm.\nEmergency stop: TNi AP22-E40R from Smaag Tech, Tatabad, Coimbatore. It has one contact, and a safety circuit needs two normally closed ones, so find another.\nTilt, wind and position sensors: to confirm.",
+   "outsourced": true,
+   "do": "laptop"
+  },
+  {
+   "title": "Bought: blower, tank and spray parts",
+   "note": "Blower: Fine Fab India, Kurichi, Coimbatore. Its range covers our air duty, but ask for the fan curve at 6,300 m3/h and 1,350 Pa. Its outside size may differ from the drawing.\nSpray pump: Imovilli M 60 from KrishiSpray, 58 L/min, 40 bar. It goes last on the 540 rpm shaft.\nTank: a Sintex Loft 1,000 L is 1,990 × 990 × 635 mm, but it is a still water tank with no baffles. Use on a trailer, or with chemicals, is not confirmed. The one drawn here is a special moulding.\nNozzles, filters, regulator, hopper and hand wash tank: to confirm.",
+   "outsourced": true,
+   "do": "laptop"
+  },
+  {
+   "title": "Bespoke: what the workshop makes",
+   "note": "Steel sections and mast tubes: no Coimbatore stockist confirmed yet. Ask for mill certificates, and check that 5 mm wall is in stock. Sellers list 7.9, 7.1 and 6.4 mm walls instead.\nGuide pads: Spectra Plast, Annur, Coimbatore, sells 12 and 15 mm UHMWPE sheet. Ask if they can supply thick block.\nThe cut list follows, then how each part is made.",
+   "outsourced": true,
+   "do": "laptop"
+  }
+ ],
+ "buy": [
+  {
+   "name": "Bespoke stock: E250 RHS 200 × 100 × {chassis.rail_wall / 1 mm:0}, 12 m",
+   "size": [
+    "12000 mm",
+    "200 mm",
+    "100 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Chassis long rail",
+     "size": [
+      "7200 mm",
+      "200 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the two long rails",
+    "note": "Do not splice these in the middle. If 12 m will not travel, ask the stockholder to cut two at 7,200 mm.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 RHS 200 × 100 × {chassis.leg_beam_wall / 1 mm:0}, 6 m",
+   "size": [
+    "6000 mm",
+    "200 mm",
+    "100 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Outrigger beam, middle",
+     "size": [
+      "900 mm",
+      "200 mm"
+     ],
+     "count": 4
+    },
+    {
+     "name": "Outrigger beam, outer",
+     "size": [
+      "435 mm",
+      "200 mm"
+     ],
+     "count": 8
+    },
+    {
+     "name": "Slew bearer",
+     "size": [
+      "950 mm",
+      "200 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the outrigger beams and slew bearer",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 100 × 100 × 5, 6 m",
+   "size": [
+    "6000 mm",
+    "100 mm",
+    "100 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Crossmember, middle",
+     "size": [
+      "900 mm",
+      "100 mm"
+     ],
+     "count": 5
+    },
+    {
+     "name": "Crossmember, outer",
+     "size": [
+      "395 mm",
+      "100 mm"
+     ],
+     "count": 6
+    },
+    {
+     "name": "Front crossmember, outer",
+     "size": [
+      "435 mm",
+      "100 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the crossmembers",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 100 × 100 × 8, 6 m",
+   "size": [
+    "6000 mm",
+    "100 mm",
+    "100 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Drawbar arm, trim both ends to fit",
+     "size": [
+      "2650 mm",
+      "100 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the two drawbar arms",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 RHS 80 × 40 × 3.2, 6 m",
+   "size": [
+    "6000 mm",
+    "80 mm",
+    "40 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Edge rail, front",
+     "size": [
+      "2020 mm",
+      "80 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Edge rail, middle",
+     "size": [
+      "1150 mm",
+      "80 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Edge rail, rear",
+     "size": [
+      "2170 mm",
+      "80 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Wheel tie",
+     "size": [
+      "395 mm",
+      "80 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the deck edge rails",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 RHS 100 × 60 × 5, 6 m",
+   "size": [
+    "6000 mm",
+    "100 mm",
+    "60 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Sub rail over the pumps",
+     "size": [
+      "1530 mm",
+      "100 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the sub rail",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 60 × 60 × 5, 6 m",
+   "size": [
+    "6000 mm",
+    "60 mm",
+    "60 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Pump hanger",
+     "size": [
+      "430 mm",
+      "60 mm"
+     ],
+     "count": 3
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the pump hangers",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 50 × 50 × 4, 6 m",
+   "size": [
+    "6000 mm",
+    "50 mm",
+    "50 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Blower bearer",
+     "size": [
+      "472 mm",
+      "50 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the blower bearers",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 60 × 60 × 4, 6 m",
+   "size": [
+    "6000 mm",
+    "60 mm",
+    "60 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Mast cradle leg",
+     "size": [
+      "880 mm",
+      "60 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Mast cradle tie",
+     "size": [
+      "290 mm",
+      "60 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the mast cradle",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 RHS 80 × 40 × 4, 6 m",
+   "size": [
+    "6000 mm",
+    "80 mm",
+    "40 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Tank bearer",
+     "size": [
+      "990 mm",
+      "80 mm"
+     ],
+     "count": 3
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the tank bearers",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 100 × 100 × {leg_arm.chord_wall / 1 mm:0}, 6 m",
+   "size": [
+    "6000 mm",
+    "100 mm",
+    "100 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Outrigger chord, cope one end",
+     "size": [
+      "{leg_arm.reach - 45 mm}",
+      "100 mm"
+     ],
+     "count": 8
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the outrigger chords",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 120 × 120 × {leg_arm.sleeve_wall / 1 mm:0}, 6 m",
+   "size": [
+    "6000 mm",
+    "120 mm",
+    "120 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Outrigger sleeve",
+     "size": [
+      "1200 mm",
+      "120 mm"
+     ],
+     "count": 4
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the outrigger sleeves",
+    "note": "Clamp each length in the band saw.\nDeburr both ends and stamp the piece name on it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 SHS 100 × 100 × {leg_inner.wall / 1 mm:0}, 6 m",
+   "size": [
+    "6000 mm",
+    "100 mm",
+    "100 mm"
+   ],
+   "color": "#6f767c",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Sliding leg",
+     "size": [
+      "1180 mm",
+      "100 mm"
+     ],
+     "count": 4
+    }
+   ],
+   "step": {
+    "mark": false,
+    "title": "Cut the sliding legs",
+    "note": "Pick straight lengths. Try each one in its sleeve before you weld anything to it.",
+    "outsourced": true,
+    "do": {
+     "tool": "cutoff_band_saw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Bespoke stock: E250 CHS {mast_1.od / 1 mm:1} × {mast_1.wall / 1 mm:0}, 12 m",
+   "size": [
+    "12000 mm",
+    "{mast_1.od}",
+    "{mast_1.od}"
+   ],
+   "color": "#b9bfc4",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Mast base tube",
+     "size": [
+      "{mast_1.length}",
+      "{mast_1.od}"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Ask for straightness within 7 mm over the length, and a mill certificate.\nLarge tube may be sold cut to length: ask first."
+  },
+  {
+   "name": "Bespoke stock: E250 CHS {mast_2.od / 1 mm:1} × {mast_2.wall / 1 mm:0}, 12 m",
+   "size": [
+    "12000 mm",
+    "{mast_2.od}",
+    "{mast_2.od}"
+   ],
+   "color": "#b9bfc4",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Mast middle tube",
+     "size": [
+      "{mast_2.length}",
+      "{mast_2.od}"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Straightness within 7 mm over the length, with a mill certificate."
+  },
+  {
+   "name": "Bespoke stock: E250 CHS {mast_3.od / 1 mm:1} × {mast_3.wall / 1 mm:0}, 12 m",
+   "size": [
+    "12000 mm",
+    "{mast_3.od}",
+    "{mast_3.od}"
+   ],
+   "color": "#b9bfc4",
+   "holdable": [
+    "50 mm",
+    0
+   ],
+   "kerf": "3 mm",
+   "pieces": [
+    {
+     "name": "Mast top tube",
+     "size": [
+      "{mast_3.length}",
+      "{mast_3.od}"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Straightness within 7 mm over the length, with a mill certificate."
+  },
+  {
+   "name": "Bespoke stock: E250 chequer plate {deck.thick as length}, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "{deck.thick}"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Deck panel",
+     "size": [
+      "1980 mm",
+      "1200 mm"
+     ],
+     "count": 6
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 25 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "25 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Outrigger ear, upper",
+     "size": [
+      "330 mm",
+      "240 mm"
+     ],
+     "count": 4
+    },
+    {
+     "name": "Outrigger ear, lower",
+     "size": [
+      "190 mm",
+      "120 mm"
+     ],
+     "count": 4
+    },
+    {
+     "name": "Corner plate",
+     "size": [
+      "445 mm",
+      "200 mm"
+     ],
+     "count": 4
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 20 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "20 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Slew base ring",
+     "size": [
+      "980 mm",
+      "980 mm"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Drawbar nose, lower",
+     "size": [
+      "255 mm",
+      "250 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 15 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "15 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Outrigger foot",
+     "size": [
+      "{leg_foot.side}",
+      "{leg_foot.side}"
+     ],
+     "count": 4
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 12 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "12 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Corner web",
+     "size": [
+      "450 mm",
+      "235 mm"
+     ],
+     "count": 8
+    },
+    {
+     "name": "Drawbar nose, upper",
+     "size": [
+      "250 mm",
+      "190 mm"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Slew stop bracket",
+     "size": [
+      "290 mm",
+      "151 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Slew stop rail",
+     "size": [
+      "560 mm",
+      "260 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 10 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "10 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Spring hanger",
+     "size": [
+      "285 mm",
+      "140 mm"
+     ],
+     "count": 8
+    },
+    {
+     "name": "Foot rib",
+     "size": [
+      "400 mm",
+      "46 mm"
+     ],
+     "count": 16
+    },
+    {
+     "name": "Cradle seat",
+     "size": [
+      "460 mm",
+      "400 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Cradle side",
+     "size": [
+      "440 mm",
+      "100 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Cradle floor",
+     "size": [
+      "380 mm",
+      "100 mm"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Cradle foot",
+     "size": [
+      "500 mm",
+      "60 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 8 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "8 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Drawbar web",
+     "size": [
+      "910 mm",
+      "195 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 sheet 3 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "3 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Mudguard",
+     "size": [
+      "1480 mm",
+      "640 mm"
+     ],
+     "count": 2
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 25 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "25 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Mast heel flange",
+     "size": [
+      "460 mm",
+      "460 mm"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Pedestal seat flange",
+     "size": [
+      "460 mm",
+      "460 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 20 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "20 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Turntable disc",
+     "size": [
+      "900 mm",
+      "900 mm"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Turntable ear",
+     "size": [
+      "680 mm",
+      "345 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Lift ram foot",
+     "size": [
+      "595 mm",
+      "310 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Turntable lock cheek",
+     "size": [
+      "170 mm",
+      "125 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Mast ram lug",
+     "size": [
+      "440 mm",
+      "155 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Leg end plate",
+     "size": [
+      "100 mm",
+      "100 mm"
+     ],
+     "count": 4
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 32 mm, 1250 × 1250",
+   "size": [
+    "1250 mm",
+    "1250 mm",
+    "32 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Mast hinge lug",
+     "size": [
+      "475 mm",
+      "255 mm"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Mast lock lug",
+     "size": [
+      "145 mm",
+      "140 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate 10 mm, 2500 × 1250",
+   "size": [
+    "2500 mm",
+    "1250 mm",
+    "10 mm"
+   ],
+   "color": "#6f767c",
+   "turn": true,
+   "kerf": "6 mm",
+   "holdable": [
+    0,
+    0
+   ],
+   "pieces": [
+    {
+     "name": "Outrigger web",
+     "size": [
+      "{leg_arm.reach - 90 mm}",
+      "176 mm"
+     ],
+     "count": 4
+    },
+    {
+     "name": "Sleeve collar strip",
+     "size": [
+      "140 mm",
+      "60 mm"
+     ],
+     "count": 16
+    }
+   ],
+   "note": "Plasma cut to shape. The plan shows only the rectangle around each piece."
+  },
+  {
+   "name": "Bespoke stock: E250 plate offcuts, 8, 12, 15 and 40 mm",
+   "note": "8 mm: outrigger caps. 12 mm: outrigger cheeks. 15 mm: turntable ribs. 40 mm: hitch eye, unless you buy a forged one.",
+   "count": 1
+  },
+  {
+   "name": "Bespoke stock: E250 sheet 4 mm, 2500 × 1250",
+   "note": "For the round duct, its sleeve and the ladder treads.",
+   "count": 2
+  },
+  {
+   "name": "Bespoke stock: E250 bar and tube for bosses",
+   "note": "100 mm bar for four outrigger bosses at 372 mm.\n98 mm bar for four lock pin guides at 112 mm.\n35 mm plate for four chord inserts, 200 × 86 mm.\n104 mm bar for four foot cups at 54 mm.",
+   "count": 1
+  },
+  {
+   "name": "Bespoke stock: 4140 bar, 50, 40, 30, 24 and 20 mm",
+   "note": "For the hinge, ram, pivot, lock, travel and sheave pins. Ask for the hardened and tempered grade.",
+   "count": 1
+  },
+  {
+   "name": "Bespoke stock: E250 plate 6 mm, 2500 × 1250, rolled",
+   "note": "Rolled into half shells for the mast doublers, the longest 2,020 mm.",
+   "count": 2
+  },
+  {
+   "name": "Bespoke stock: E250 flat 50 × 5 mm, 6 m",
+   "parts": [
+    "tank_strap.part"
+   ],
+   "note": "For the two tank straps.",
+   "count": 1
+  },
+  {
+   "name": "Bespoke stock: UHMWPE blocks and 7 mm sheet",
+   "parts": [
+    "pad_1.part",
+    "pad_2.part",
+    "pad_3.part",
+    "pad_4.part",
+    "cradle_pad.part"
+   ],
+   "note": "Four rings about 350 mm across and 100 mm tall, or matching thick tube.",
+   "count": 1
+  },
+  {
+   "name": "Bespoke stock: Stainless shim, 0.5 and 1 mm",
+   "note": "Goes behind the guide pads to take up wear.",
+   "count": 1
+  },
+  {
+   "name": "Bought: Wire rope 8 mm, with swaged ends",
+   "note": "Two matched ropes, made up with test certificates. Measure their length on the assembled mast.",
+   "count": 2
+  },
+  {
+   "name": "Bought: M16 and M10 grade 8.8 bolts, nyloc nuts",
+   "note": "Boxes for the springs, panels and guards.",
+   "count": 1
+  },
+  {
+   "name": "Bought: Hydraulic hose and fittings, 180 bar working",
+   "note": "Two lines to each leg, lift ram, telescope ram, bank and pump.",
+   "count": 1
+  },
+  {
+   "name": "Bought: Liquid hose, 40 bar burst or better",
+   "note": "Stainless or polypropylene fittings only. No brass or aluminium.",
+   "count": 1
+  },
+  {
+   "name": "Bought: Hydraulic oil ISO VG 46",
+   "note": "60 L for the reservoir and about 15 L for hoses and rams.",
+   "count": 1
+  },
+  {
+   "name": "Bought: Epoxy primer and polyurethane topcoat",
+   "note": "Graphite grey and amber. Keep the spray chemicals in mind: ask for a chemical resistant type.",
+   "count": 1
+  },
+  {
+   "name": "Bought: 7 core trailer cable, M12 leads, glands",
+   "note": "One harness to the cab box, one lead for each load pin and position switch.",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "MIG or stick welder, 250 A",
+  "Metal band saw, 250 mm capacity",
+  "CNC plasma, or a cutting shop",
+  "Lathe and horizontal borer, or a machine shop",
+  "Workshop crane or hoist, 1.5 t",
+  "Trestles, 1.5 t each",
+  "Torque wrench to 300 Nm",
+  "Dye penetrant kit"
+ ],
+ "making": [
+  {
+   "parts": [
+    "chassis.part"
+   ],
+   "inputs": ["method = Saw and plasma"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Lay out rails, beams and plates",
+     "note": "Work upside down on a flat floor.\nThe two diagonals must match within 3 mm.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "cnc_plasma",
+       "scrap": [
+        "1000 mm",
+        "600 mm",
+        "10 mm",
+        "steel"
+       ],
+       "on": "right"
+      }
+     ]
+    },
+    {
+     "title": "Tack all of it, check, then weld",
+     "note": "Weld in short runs on opposite sides so it stays flat.\nFit the outrigger ears with a 51 mm bar through both, so their holes line up.\nThe drawbar, ears and slew bearer need a coded welder and crack testing.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leg_arm.part"
+   ],
+   "inputs": ["method = Saw and plasma"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Prepare the outrigger arm",
+     "note": "Shape the chord ends to fit the round boss.\nPut the insert and lock guide in the top chord before you close it.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "cnc_plasma",
+       "scrap": [
+        "1000 mm",
+        "600 mm",
+        "10 mm",
+        "steel"
+       ],
+       "on": "right"
+      }
+     ]
+    },
+    {
+     "title": "Weld the arm in a jig",
+     "note": "Hold the boss and the sleeve upright and {leg_arm.reach as length} apart.\nSlide a leg through the sleeve after welding: it must not bind.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cradle.part"
+   ],
+   "inputs": ["method = Saw and plasma"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the mast cradle",
+     "note": "Cut the saddle plates as a pair.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "all"
+      },
+      {
+       "tool": "cnc_plasma",
+       "scrap": [
+        "1000 mm",
+        "600 mm",
+        "10 mm",
+        "steel"
+       ],
+       "on": "right"
+      }
+     ]
+    },
+    {
+     "title": "Weld the mast cradle",
+     "note": "Line both saddles up on one straight tube.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leg_inner.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the sliding leg",
+     "note": "The ram rod and piston shown inside come with the leg cylinder.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "saw",
+      "on": "leg_tube"
+     }
+    },
+    {
+     "title": "Turn the ball stud",
+     "note": "60 mm ball on a 38 mm neck.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Weld on the end plate and stud",
+     "note": "Full penetration welds. Crack test them.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leg_foot.part"
+   ],
+   "inputs": ["method = Plasma"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the foot plate and ribs",
+     "note": "Round the corners.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_plasma"
+     }
+    },
+    {
+     "title": "Turn the ball cup",
+     "note": "Lower half only. The bolted ring holds the ball in.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "turn",
+      "on": "cup + socket"
+     }
+    },
+    {
+     "title": "Weld the foot together",
+     "note": "Keep the cup square to the plate.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Tap the six ring holes",
+     "note": "M8, to suit the bolted ring.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "ring_holes"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "foot_ring.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the foot rings",
+     "note": "Slip one over each ball stud before the stud is welded to its leg.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Drill the six bolt holes",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "drill",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "slew_base.part"
+   ],
+   "inputs": ["method = Plasma"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the slew base plate",
+     "note": "{slew_base.count} plate, with its stop rail and brackets.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_plasma"
+     }
+    },
+    {
+     "title": "Drill the bolt ring",
+     "note": "Copy the holes from the slewing ring you bought, not from the drawing.",
+     "outsourced": true,
+     "do": {
+      "tool": "drill_press",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Weld on the stop rail",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "turntable.part"
+   ],
+   "inputs": ["method = Plasma and machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the disc, ears and ribs",
+     "note": "Leave 3 mm on the hinge bores for machining.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_plasma"
+     }
+    },
+    {
+     "title": "Roll the pedestal tube",
+     "note": "Or buy a matching tube length.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "plate rolling",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the pedestal",
+     "note": "The mast hangs on these welds. Use a coded welder and test every one.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Machine the seat and bores",
+     "note": "Machine the lower ring, seat and pin bores in one setup.\nThe seat must be square to the ring within 0.2 mm.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mast_1.part",
+    "mast_2.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Square the mast tube ends",
+     "note": "{mast_1.length as length} long, square within 0.5 mm.",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "base_tube.start"
+     }
+    },
+    {
+     "title": "Weld on collars, lugs and eyes",
+     "note": "Weld in short runs, turning the tube, to keep it straight.\nThe hinge and ram lugs need a coded welder and crack testing.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Bore the lugs and pad seats",
+     "note": "Bore the hinge, ram and lock holes in line.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Galvanise the mast stage",
+     "note": "A sealed pocket can explode in the hot zinc. Agree vent holes with the galvaniser for every doubler and collar.\nClean the pad seats afterwards.",
+     "outsourced": true,
+     "do": {
+      "tool": "dip_tank",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mast_3.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Square the top tube ends",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "ends"
+     }
+    },
+    {
+     "title": "Weld on the two rope lugs",
+     "note": "Keep them within the 20 mm gap between tubes. Crack test both.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Galvanise the top stage",
+     "note": "Smooth any drips off the sliding length.",
+     "outsourced": true,
+     "do": {
+      "tool": "dip_tank",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "deck.part"
+   ],
+   "inputs": ["method = Plasma"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the deck panels",
+     "note": "Six panels across the frame. Put each joint on a crossmember or a backing strip.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_plasma"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ladder.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut stiles, treads and rails",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "saw",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the ladder",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tank_cradle.part"
+   ],
+   "inputs": ["method = Saw and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the tank bearers",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "saw",
+      "on": "bearers"
+     }
+    },
+    {
+     "title": "Weld the bearers and tie",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tank_strap.part"
+   ],
+   "inputs": ["method = Shear and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the two straps",
+     "note": "50 × 5 flat.",
+     "outsourced": true,
+     "do": {
+      "tool": "guillotine",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Bend the tank straps",
+     "note": "Feet turn outward, so each strap bolts down after the tank is in.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Drill the feet",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "drill",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mudguard.part"
+   ],
+   "inputs": ["method = Shear and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Shear the mudguard sheet",
+     "outsourced": true,
+     "do": {
+      "tool": "guillotine",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Roll the arc",
+     "note": "1,204 mm inside diameter.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld on the lip and posts",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "duct.part"
+   ],
+   "inputs": ["method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the duct developments",
+     "outsourced": true,
+     "do": {
+      "tool": "laser_cutter",
+      "scrap": [
+       "1000 mm",
+       "600 mm",
+       "10 mm",
+       "steel"
+      ],
+      "on": "right"
+     }
+    },
+    {
+     "title": "Roll the round sections",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "plate rolling",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the duct airtight",
+     "note": "Air at about 1,350 Pa is easy to hold. Smooth the inside welds.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "duct_vanes.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the turning vanes",
+     "outsourced": true,
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Roll the vanes",
+     "outsourced": true,
+     "do": {
+      "tool": "press_brake"
+     }
+    },
+    {
+     "title": "Weld the vane pack",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "twist_tray.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the twist tray",
+     "outsourced": true,
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Roll its two walls",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "bend",
+      "on": "outer_wall + inner_wall"
+     }
+    },
+    {
+     "title": "Weld the tray",
+     "note": "Smooth every edge the hoses touch.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "belt_cover.part"
+   ],
+   "inputs": ["method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the guard cover",
+     "outsourced": true,
+     "do": {
+      "tool": "laser_cutter",
+      "scrap": [
+       "1000 mm",
+       "600 mm",
+       "10 mm",
+       "steel"
+      ],
+      "on": "right"
+     }
+    },
+    {
+     "title": "Drill its bolt holes",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "drill",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "arm_conduit.part"
+   ],
+   "inputs": ["method = Bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Bend the load pin conduits",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld on the clips",
+     "note": "Fix them to the arm with screws, not weld.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "slew_pinion.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the pinion teeth",
+     "note": "Match the module and tooth form of the ring you bought.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Case harden it",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rope_catch.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Machine the rope catch",
+     "note": "The teeth must bite the tube you really have. Prove it on a test piece.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Harden the cams",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "heat_treat",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hyd_tank.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the oil tank",
+     "outsourced": true,
+     "do": {
+      "tool": "laser_cutter",
+      "scrap": [
+       "1000 mm",
+       "600 mm",
+       "10 mm",
+       "steel"
+      ],
+      "on": "right"
+     }
+    },
+    {
+     "title": "Fold the oil tank",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the oil tank",
+     "note": "Pressure test at 0.3 bar and clean out every bit of slag.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_stand.part"
+   ],
+   "inputs": ["method = Saw and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the cab bracket",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "ends"
+     }
+    },
+    {
+     "title": "Bend its post",
+     "note": "To suit your tractor.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the cab bracket",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "belt_guard.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the belt guard",
+     "outsourced": true,
+     "do": {
+      "tool": "laser_cutter",
+      "scrap": [
+       "1000 mm",
+       "600 mm",
+       "10 mm",
+       "steel"
+      ],
+      "on": "right"
+     }
+    },
+    {
+     "title": "Bend the guard walls",
+     "note": "Two halves that bolt together.",
+     "outsourced": true,
+     "do": {
+      "tool": "press_brake"
+     }
+    },
+    {
+     "title": "Weld the guard",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "inlet_guard.part"
+   ],
+   "inputs": ["method = Spin"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Spin the inlet cone",
+     "outsourced": true,
+     "do": {
+      "tool": "spinning_lathe"
+     }
+    },
+    {
+     "title": "Weld in the mesh",
+     "note": "No gap over 25 mm.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "head_socket.part",
+    "head_cap.part"
+   ],
+   "inputs": ["method = Spin and machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Spin the two ball shells",
+     "outsourced": true,
+     "do": {
+      "tool": "spinning_lathe"
+     }
+    },
+    {
+     "title": "Weld on neck, spout and trunnions",
+     "note": "The outer ball is made in two parts that bolt together at the trunnions.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Machine the ball faces and bores",
+     "note": "Aim for 0.5 mm clearance all round. Try the tilt from 0 to 48 degrees by hand.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Coat in bronze",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lay_shaft.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the lay shaft",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "ends"
+     }
+    },
+    {
+     "title": "Turn the shaft ends",
+     "note": "Splines to suit the gearbox and PTO shaft.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Weld the bearing hangers",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hinge_pin.part",
+    "pivot_pin.part",
+    "ram_pin.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the pins",
+     "note": "Fit each in its own bore: 0.2 to 0.5 mm loose.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Drill the grease ways and keeper holes",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "drill",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Zinc plate and bake",
+     "note": "Bake after plating, or hard steel can turn brittle.",
+     "outsourced": true,
+     "do": {
+      "tool": "dip_tank",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "travel_pin.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the travel pin",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Weld on its warning flag",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "swing_lock.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the swing lock pins",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Weld on the pull handles",
+     "note": "Put the pin and spring in the arm first.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sheave_axle.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the sheave axle",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "stop_dog.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the slew stop dog",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "ends"
+     }
+    },
+    {
+     "title": "Machine it to its curve",
+     "note": "It must slide freely on the rail.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Blast, prime and paint",
+     "note": "Mask the bores, pins and bearing faces first.",
+     "outsourced": true,
+     "do": {
+      "tool": "spray_gun",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pad_1.part",
+    "pad_2.part",
+    "pad_3.part",
+    "pad_4.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the guide pads",
+     "note": "Turn to the tubes you really have, measured after galvanising.\nLeave 0.5 mm clearance all round.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    },
+    {
+     "title": "Split the rings",
+     "note": "One cut, so each can open round its tube.",
+     "outsourced": true,
+     "do": {
+      "tool": "hacksaw",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cradle_pad.part"
+   ],
+   "inputs": ["method = CNC router"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the cradle liner",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_router"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "baffles.part"
+   ],
+   "inputs": ["method = CNC router"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the two baffles",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_router"
+     }
+    },
+    {
+     "title": "Weld in the tie bar",
+     "note": "Plastic weld with matching rod.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "add",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mats.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut four mats, 600 × 900",
+     "note": "From planks 48 mm thick, bolted edge to edge.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "circular_saw",
+       "on": "outline"
+      },
+      {
+       "tool": "none",
+       "does": "saw",
+       "on": "board_lines"
+      }
+     ]
+    },
+    {
+     "title": "Cut the hand holes",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "drill",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tank.part"
+   ],
+   "inputs": ["method = Rotational moulding"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the moulded tank",
+     "note": "The filler is too small for the baffles, so the moulder has to weld them in before closing the tank.\nAsk for fittings at the sump, filler, vent and agitator.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "mold",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "placard.part"
+   ],
+   "inputs": ["method = Screen printing"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the limits plate",
+     "note": "Wind 10 m/s, slope 3 degrees after levelling.",
+     "outsourced": true,
+     "do": {
+      "tool": "none",
+      "does": "screen printing",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Hang the drive line under the frame",
+   "note": "Stand the chassis on four trestles rated for 1.5 t each. Never work under it on a jack alone.\nGearbox first. The oil pump bolts to its side, on the fast output. The spray pump goes last on the slow rear shaft.\nTurn the shaft by hand: it must run free.",
+   "moves": [
+    {
+     "add": "gearbox",
+     "on": "chassis",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "liquid_pump",
+     "on": "chassis",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "hyd_pump",
+     "on": "gearbox",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "lay_guard",
+     "on": "lay_shaft",
+     "from": "-y"
+    },
+    {
+     "add": "lay_shaft",
+     "on": "chassis",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the springs to the axle",
+   "note": "Work with the axle on stands. Torque the U bolts in turns.",
+   "moves": [
+    {
+     "add": [
+      "spring_r",
+      "spring_l"
+     ],
+     "on": "axle",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Lift the axle under the chassis",
+   "note": "Centre it within 2 mm. Shackle one end of each spring so it can grow.",
+   "moves": [
+    {
+     "add": "axle",
+     "on": "chassis",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the twin wheels",
+   "note": "Inner wheel, then outer, both on the same studs.\nTighten the nuts in a star pattern, and check them again after 50 km.",
+   "moves": [
+    {
+     "add": [
+      "rims[0]",
+      "tyres[0]"
+     ],
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "rims[1]",
+      "tyres[1]"
+     ],
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "rims[2]",
+      "tyres[2]"
+     ],
+     "on": "axle",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "rims[3]",
+      "tyres[3]"
+     ],
+     "on": "axle",
+     "from": "-x"
+    },
+    {
+     "add": "wheel_nuts[0]",
+     "on": "rims[1]",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "wheel_nuts[1]",
+     "on": "rims[3]",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Lay the harness trunk and duct",
+   "note": "These go in before the deck closes the frame.\nDraw a pull cord through every conduit.",
+   "moves": [
+    {
+     "add": "harness_trunk",
+     "on": "chassis",
+     "from": "-z"
+    },
+    {
+     "add": "duct_vanes",
+     "on": "duct",
+     "from": "+z"
+    },
+    {
+     "add": "duct",
+     "on": "chassis",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the deck, mudguards and ladder",
+   "note": "Bolt the deck panels every 300 mm.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "deck_bolts",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "guard_r",
+     "on": "deck",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "guard_l",
+     "on": "deck",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "ladder",
+     "on": "chassis",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "jack",
+     "on": "chassis",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "placard",
+     "on": "chassis",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "road_lamps",
+     "on": "chassis",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the blower",
+   "note": "The side cover comes off to let the impeller through. Spin it by hand: no rub anywhere.",
+   "moves": [
+    {
+     "add": "impeller",
+     "on": "volute",
+     "from": "+x"
+    },
+    {
+     "add": "volute_cover",
+     "on": "volute",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "inlet_guard",
+     "on": "volute_cover",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "volute",
+     "on": "chassis",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the belts, clutch and guard",
+   "note": "One pulley goes on each shaft, then the belts. Line them up with a straight edge.\nNever run the blower with this guard off.",
+   "moves": [
+    {
+     "add": "pulleys",
+     "on": "gearbox",
+     "from": "-x"
+    },
+    {
+     "add": "belt_guard_low",
+     "on": "pulleys",
+     "from": "-z"
+    },
+    {
+     "add": "belt_guard_top",
+     "on": "belt_guard_low",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "belt_cover",
+     "on": "belt_guard_top",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt down the slew base and ring",
+   "note": "Shim the base flat within 0.3 mm.\nThe worm drive hangs below, with its pinion in mesh. It must hold the slew with the power off.",
+   "moves": [
+    {
+     "add": "slew_base",
+     "on": "chassis",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "slew_ring_fixed",
+     "on": "slew_base",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "slew_worm",
+     "on": "slew_base",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "slew_pinion",
+     "on": "slew_worm",
+     "from": "+z"
+    },
+    {
+     "add": "twist_tray",
+     "on": "slew_base",
+     "from": "+z"
+    },
+    {
+     "add": "stop_dog",
+     "on": "slew_base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lower on the turntable",
+   "note": "About 300 kg. Its lower tail runs inside the duct sleeve without touching.\nLead the hoses up through the three holes in the disc.",
+   "moves": [
+    {
+     "add": "slew_ring_gear",
+     "on": "turntable",
+     "from": "-z"
+    },
+    {
+     "add": "turntable",
+     "on": "slew_ring_fixed",
+     "from": "+z"
+    },
+    {
+     "add": "turntable_bolts",
+     "on": "turntable",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "lock_cylinder",
+     "on": "turntable",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Build the four outrigger legs",
+   "note": "Slide each cylinder into its leg, then both up into the sleeve.\nThe load pin holds the cylinder. Its cable goes in the conduit on the arm, never down the leg.",
+   "moves": [
+    {
+     "add": "ram_fr",
+     "on": "leg_fr",
+     "from": "+z"
+    },
+    {
+     "add": "ram_rr",
+     "on": "leg_rr",
+     "from": "+z"
+    },
+    {
+     "add": "ram_fl",
+     "on": "leg_fl",
+     "from": "+z"
+    },
+    {
+     "add": "ram_rl",
+     "on": "leg_rl",
+     "from": "+z"
+    },
+    {
+     "add": "leg_fr",
+     "on": "arm_fr",
+     "from": "-z"
+    },
+    {
+     "add": "leg_rr",
+     "on": "arm_rr",
+     "from": "-z"
+    },
+    {
+     "add": "leg_fl",
+     "on": "arm_fl",
+     "from": "-z"
+    },
+    {
+     "add": "leg_rl",
+     "on": "arm_rl",
+     "from": "-z"
+    },
+    {
+     "add": "sensor_fr",
+     "on": "arm_fr",
+     "from": "+y"
+    },
+    {
+     "add": "sensor_rr",
+     "on": "arm_rr",
+     "from": "+y"
+    },
+    {
+     "add": "sensor_fl",
+     "on": "arm_fl",
+     "from": "+y"
+    },
+    {
+     "add": "sensor_rl",
+     "on": "arm_rl",
+     "from": "+y"
+    },
+    {
+     "add": "foot_ring_fr",
+     "on": "leg_fr",
+     "from": "-z"
+    },
+    {
+     "add": "foot_ring_rr",
+     "on": "leg_rr",
+     "from": "-z"
+    },
+    {
+     "add": "foot_ring_fl",
+     "on": "leg_fl",
+     "from": "-z"
+    },
+    {
+     "add": "foot_ring_rl",
+     "on": "leg_rl",
+     "from": "-z"
+    },
+    {
+     "add": "foot_fr",
+     "on": "foot_ring_fr",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "foot_rr",
+     "on": "foot_ring_rr",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "foot_fl",
+     "on": "foot_ring_fl",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "foot_rl",
+     "on": "foot_ring_rl",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "conduit_fr",
+     "on": "arm_fr",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "conduit_rr",
+     "on": "arm_rr",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "conduit_fl",
+     "on": "arm_fl",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "conduit_rl",
+     "on": "arm_rl",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hang the outriggers on the corners",
+   "note": "About 160 kg each, so use a hoist.\nPull the red handle down while the arm goes in. The lock pin must snap up into the frame.",
+   "moves": [
+    {
+     "add": "lock_fr",
+     "on": "arm_fr",
+     "from": "-z"
+    },
+    {
+     "add": "lock_rr",
+     "on": "arm_rr",
+     "from": "-z"
+    },
+    {
+     "add": "lock_fl",
+     "on": "arm_fl",
+     "from": "-z"
+    },
+    {
+     "add": "lock_rl",
+     "on": "arm_rl",
+     "from": "-z"
+    },
+    {
+     "add": "arm_fr",
+     "on": "chassis",
+     "from": "+x"
+    },
+    {
+     "add": "arm_rr",
+     "on": "chassis",
+     "from": "+x"
+    },
+    {
+     "add": "arm_fl",
+     "on": "chassis",
+     "from": "-x"
+    },
+    {
+     "add": "arm_rl",
+     "on": "chassis",
+     "from": "-x"
+    },
+    {
+     "add": "pivot_fr",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "pivot_rr",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "pivot_fl",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "pivot_rl",
+     "on": "chassis",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the tank and its straps",
+   "note": "Lower the tank in, then bolt the straps down over it.\nLeave room for the tank to swell when full.",
+   "moves": [
+    {
+     "add": "baffles",
+     "on": "tank",
+     "from": "+z"
+    },
+    {
+     "add": "tank",
+     "on": "tank_cradle",
+     "from": "+z"
+    },
+    {
+     "add": "tank_cradle",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "tank_strap",
+     "on": "tank_cradle",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "tank_lid",
+     "on": "tank",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "sight_tube",
+     "on": "tank",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "drain_valve",
+     "on": "tank",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the hydraulics",
+   "note": "Set the main relief to 180 bar, and the unloader so the pump idles.\nFit the holding valves on the rams themselves, not on a hose.",
+   "moves": [
+    {
+     "add": "hyd_tank",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "valve_bank",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hand_pump",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the liquid parts",
+   "note": "Suction filter to pump, pump to regulator, bypass back to the tank jet.\nThe hand wash tank joins to nothing else.",
+   "moves": [
+    {
+     "add": "suction_filter",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "liquid_panel",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hopper",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hand_wash",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cabinet, cradle and mats",
+   "moves": [
+    {
+     "add": "cabinet",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "level_sensor",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "cradle",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "travel_switch",
+     "on": "cradle",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "cradle_pad",
+     "on": "cradle",
+     "from": "+z"
+    },
+    {
+     "add": "mats",
+     "on": "deck",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Nest the three mast stages",
+   "note": "Do this lying flat, on rollers, with slings.\nEach upper pad springs open round its tube once the tube is in.",
+   "moves": [
+    {
+     "add": "pad_2",
+     "on": "mast_2",
+     "from": "-z"
+    },
+    {
+     "add": "mast_2",
+     "on": "mast_1",
+     "from": "+z"
+    },
+    {
+     "add": "pad_1",
+     "on": "mast_1",
+     "from": "+z"
+    },
+    {
+     "add": "wiper_1",
+     "on": "mast_1",
+     "from": "+z"
+    },
+    {
+     "add": "pad_4",
+     "on": "mast_3",
+     "from": "-z"
+    },
+    {
+     "add": "mast_3",
+     "on": "mast_2",
+     "from": "+z"
+    },
+    {
+     "add": "pad_3",
+     "on": "mast_2",
+     "from": "+z"
+    },
+    {
+     "add": "wiper_2",
+     "on": "mast_2",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the telescope ram and ropes",
+   "note": "Run both ropes from the top stage lugs, over the sheaves, to the anchor on the base stage.\nTighten them evenly. A slack rope must stop the telescope.",
+   "moves": [
+    {
+     "add": "tele_rod",
+     "on": "tele_barrel",
+     "from": "+z"
+    },
+    {
+     "add": "tele_barrel",
+     "on": "mast_1",
+     "from": "-z"
+    },
+    {
+     "add": "sheaves",
+     "on": "mast_2",
+     "from": "+z"
+    },
+    {
+     "add": "sheave_axle",
+     "on": "mast_2",
+     "from": "+x"
+    },
+    {
+     "add": "rope_catch",
+     "on": "mast_2",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the head and hose reel",
+   "note": "The hose leaves the reel, climbs through the outside eyes, and joins the ring at the head. It never enters the air stream.",
+   "moves": [
+    {
+     "add": "head_socket",
+     "on": "mast_3",
+     "from": "+z"
+    },
+    {
+     "add": "head_cap",
+     "on": "head_socket",
+     "from": "+z"
+    },
+    {
+     "add": "head_skirt",
+     "on": "head_cap",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "wind_sensor",
+     "on": "head_socket",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "tilt_drive",
+     "on": "head_socket",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "nozzles",
+     "on": "head_cap",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "hose_reel",
+     "on": "mast_1",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Crane the mast on to its hinge",
+   "note": "This lift can kill. The mast is about 1,200 kg, so use a crane, two slings and a trained slinger. Keep everyone out from under it.\nFit the hinge pin and lock pin before the slings come off.",
+   "moves": [
+    {
+     "add": "mast_1",
+     "on": "turntable",
+     "from": "+z"
+    },
+    {
+     "add": "hinge_pin",
+     "on": "turntable",
+     "from": "+x"
+    },
+    {
+     "add": "lock_pin",
+     "on": "lock_cylinder",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Connect the lift ram",
+   "note": "Keep the crane on until the ram is full of oil and its holding valve is closed.",
+   "moves": [
+    {
+     "add": "lift_rod",
+     "on": "lift_barrel",
+     "from": [
+      0,
+      0.1961,
+      0.9806
+     ]
+    },
+    {
+     "add": "lift_barrel",
+     "on": "turntable",
+     "from": "-y"
+    },
+    {
+     "add": "ram_pins[0]",
+     "on": "turntable",
+     "from": "+x"
+    },
+    {
+     "add": "ram_pins[1]",
+     "on": "mast_1",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the travel pin and PTO shaft",
+   "note": "Chain the shaft guard at both ends.\nThe travel pin goes in only with the mast down in the cradle.",
+   "moves": [
+    {
+     "add": "travel_pin",
+     "on": "cradle",
+     "from": "+x"
+    },
+    {
+     "add": "pto_shaft",
+     "on": "lay_shaft",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cab box and harness",
+   "note": "Bolt the bracket inside the cab, clear of the driver.\nOne plug joins it to the trailer.",
+   "moves": [
+    {
+     "add": "harness_socket",
+     "on": "chassis",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "cab_stand",
+     "on": "chassis",
+     "from": "-z"
+    },
+    {
+     "add": "cab_box",
+     "on": "cab_stand",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fill, bleed and test on the ground",
+   "note": "Escaping oil at 180 bar goes through skin. Look for leaks with card, never a hand.\nBleed every ram. Prove the hand pump and lowering valve with the electrics off.",
+   "show": [
+    "valve_bank",
+    "hand_pump"
+   ]
+  },
+  {
+   "title": "Prove the interlocks, one by one",
+   "note": "Unload one leg at a time: the mast lift must refuse.\nLower the mast a few degrees: the telescope must refuse.\nPull a load pin plug: the alarm must sound.",
+   "show": [
+    "cabinet",
+    "valve_bank"
+   ]
+  },
+  {
+   "title": "Have it signed off before use",
+   "note": "Do not raise the mast with anyone near until the structural engineer has checked the welds and drawings and watched a test lift.\nKeep the finished height well clear of power lines.",
+   "show": [
+    "mast_1",
+    "turntable"
+   ]
+  }
+ ],
+ "flexible": [
+  "pad_1",
+  "pad_2",
+  "pad_3",
+  "pad_4",
+  "wiper_1",
+  "wiper_2",
+  "cradle_pad",
+  "tank_cradle",
+  "harness_trunk",
+  "baffles",
+  "duct_vanes",
+  "pulleys",
+  "lock_pin",
+  "sight_tube",
+  "rope_catch",
+  "tyres"
+ ]
+}

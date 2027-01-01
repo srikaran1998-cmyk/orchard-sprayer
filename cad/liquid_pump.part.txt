@@ -1,0 +1,16 @@
+partdown 3
+part "Diaphragm pump" {
+  material "Cast aluminium pump" (density: 2400 kg/m3)
+  color "#c0504a"
+  bought
+  mass 10.8 kg
+  designation "Imovilli M 60 three diaphragm pump, 58 L/min, 40 bar, 550 rpm max, 1 3/8 inch 6 spline shaft, relief valve set for 20 bar"
+
+  sketch c1 on xz(-2000 mm) { c = move(spin(slot(from: [0, 0], to: [0, 80 mm], width: 100 mm), count: 3), by: [-120 mm, 900 mm]) - circle(d: 36 mm, center: [-120 mm, 900 mm]) }
+  body = extrude(c1, 150 mm)
+  sketch f on xz(-2060 mm) { c = circle(d: 170 mm, center: [-120 mm, 900 mm]) - circle(d: 36 mm, center: [-120 mm, 900 mm]) }
+  crankcase = extrude(f, 270 mm)
+  sketch h on xy(1000 mm) { r = rect(170 mm, 14 mm, center: [-120 mm, 1980 mm]) }
+  hanger = extrude(h, 15 mm)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

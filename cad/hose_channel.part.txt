@@ -1,0 +1,15 @@
+partdown 3
+part "Hose channel with cover" {
+  material "304 stainless"
+  color "#c9ced2"
+  made by laser then bend
+
+  // Covers the liquid hose and the head cable on the base tube, and lifts off for repairs
+  sketch u on xy(1350 mm) { r = rect(90 mm, 66 mm, center: [125 mm, 242.4 mm]) - rect(86 mm, 66 mm, center: [125 mm, 244.4 mm]) }
+  channel = extrude(u, 2600 mm)
+  sketch c on xy(1350 mm) { r = rect(96 mm, 14 mm, center: [125 mm, 270.7 mm]) - rect(91 mm, 14 mm, center: [125 mm, 268.7 mm]) }
+  cover = extrude(c, 2600 mm)
+  sketch k on xz(277.5 mm) { r = repeat(circle(d: 16 mm), at: [[125 mm, 1500 mm], [125 mm, 2300 mm], [125 mm, 3100 mm], [125 mm, 3800 mm]]) }
+  thumb_screws = extrude(k, 12 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
